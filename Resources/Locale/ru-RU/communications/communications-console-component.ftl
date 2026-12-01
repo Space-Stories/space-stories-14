@@ -12,8 +12,6 @@ comms-console-change-alert-level-button = Изменить уровень
 comms-console-confirm-alert-level-button = Подтвердить
 comms-console-call-button-label = Вызвать
 comms-console-recall-button-label = Отозвать
-comms-console-menu-call-shuttle = Вызвать
-comms-console-menu-recall-shuttle = Отозвать
 comms-console-shuttle-status-label = Время прибытия
 comms-console-shuttle-controls-header = УПРАВЛЕНИЕ ЭВУКАЦИОННЫМ ШАТТЛОМ
 comms-console-alert-current-level-header = Уровень угрозы
@@ -30,7 +28,6 @@ comms-console-message-too-long = Сообщение слишком длинно�
 comms-console-message-cannot-send = Связь временно отключена
 
 # Placeholder values
-comms-console-announcement-sent-by = Отправитель
 comms-console-announcement-unknown-sender = Неизвестный
 
 # Comms console variant titles
@@ -49,3 +46,4 @@ comms-console-level-Red-flavour-label = Сохраняйте бдительно�
 comms-console-level-Gamma-flavour-label = Рекомендуется проявлять крайнюю осторожность
 comms-console-level-Delta-flavour-label = Удачи :)
 comms-console-level-Epsilon-flavour-label = Контракты расторгнуты
+comms-console-level-Unknown-flavour-label = Stay vigilant

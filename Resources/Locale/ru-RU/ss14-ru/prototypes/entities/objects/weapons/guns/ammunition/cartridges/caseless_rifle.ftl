@@ -1,6 +1,6 @@
 ent-BaseCartridgeCaselessRifle = патрон (.25 винтовочный)
-    .desc = Патрон малого калибра, в котором используется безгильзовая технология: вместо обычной латунной гильзы используется пропеллент.
+    .desc = { ent-BaseCartridge.desc }
 ent-CartridgeCaselessRifle = патрон (.25 безгильзовый)
-    .desc = { ent-BaseCartridgeCaselessRifle.desc } Стандартные кинетические боеприпасы широко распространены и полезны в большинстве ситуаций.
+    .desc = A small caliber utilizing caseless technology, omitting conventional brass casing in favor of hardened propellant. Standard kinetic ammunition is common and useful in most situations.
 ent-CartridgeCaselessRiflePractice = патрон (.25 безгильзовый учебный)
-    .desc = { ent-BaseCartridgeCaselessRifle.desc } Учебные боеприпасы стреляют меловыми снарядами, которые слегка жалят, но не наносят серьезных повреждений.
+    .desc = A small caliber utilizing caseless technology, omitting conventional brass casing in favor of hardened propellant. Practice ammunition fires a chalk projectile that stings a little, but otherwise causes no lasting damage.

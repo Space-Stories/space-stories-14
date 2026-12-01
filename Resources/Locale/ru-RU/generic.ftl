@@ -19,3 +19,6 @@ generic-seconds = секунд
 generic-playtime-title = Игровое время
 
 generic-confirm = Подтвердить
+generic-disabled = Disabled
+
+generic-no-access = Insufficient access.

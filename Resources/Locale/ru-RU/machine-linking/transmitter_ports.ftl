@@ -19,6 +19,9 @@ signal-port-description-right = Этот порт задействуется в�
 signal-port-name-doorstatus = Статус шлюза
 signal-port-description-doorstatus = Этот порт задействуется с высоким уровнем когда с устройством взаимодействуют, и низким уровнем в закрытом состоянии.
 
+signal-port-name-doorboltstatus = Door bolt status
+signal-port-description-doorboltstatus = This port is invoked with HIGH when the door is bolted and LOW when it is unbolted.
+
 signal-port-name-dockstatus = Статус дока
 signal-port-description-dockstatus = Этот порт задействуется с высоким уровнем когда устройство состыковано, и низким уровнем когда отстыковано.
 

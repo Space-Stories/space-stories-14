@@ -1,10 +1,10 @@
 ent-BaseCartridgeLightRifle = патрон (.30 винтовочный)
-    .desc = Классический патрон, используемый во многих боевых винтовках и ручных пулемётах.
+    .desc = { ent-BaseCartridge.desc }
 ent-CartridgeLightRifle = патрон (.30 винтовочный)
-    .desc = { ent-BaseCartridgeLightRifle.desc } Стандартные кинетические боеприпасы распространены и эффективны в большинстве ситуаций.
+    .desc = A classic intermediate cartridge used by many combat rifles and LMGs. Standard kinetic ammunition is common and useful in most situations.
 ent-CartridgeLightRiflePractice = патрон (.30 винтовочный учебный)
-    .desc = { ent-BaseCartridgeLightRifle.desc } При стрельбе холостыми патронами используется снаряд с мелом, который слегка жалит, но не причиняет серьёзных повреждений.
+    .desc = A classic intermediate cartridge used by many combat rifles and LMGs. Practice ammunition fires a chalk projectile that stings a little, but otherwise causes no lasting damage.
 ent-CartridgeLightRifleIncendiary = патрон (.30 винтовочный зажигательный)
-    .desc = { ent-BaseCartridgeLightRifle.desc } Зажигательные боеприпасы содержат самовоспламеняющееся вещество, которое поджигает цели.
+    .desc = A classic intermediate cartridge used by many combat rifles and LMGs. Incendiary ammunition contains a self-igniting compound that sets targets ablaze.
 ent-CartridgeLightRifleUranium = патрон (.30 винтовочный урановый)
-    .desc = { ent-BaseCartridgeLightRifle.desc } Урановые боеприпасы заменяют свинцовую сердцевину пули расщепляющимся материалом, который облучает цель изнутри.
+    .desc = A classic intermediate cartridge used by many combat rifles and LMGs. Uranium ammunition replaces the lead core of the bullet with fissile material, irradiating targets from the inside.

@@ -1,5 +1,5 @@
-ent-ClothingNeckMedalBase = медаль
-    .desc = Медаль, чтобы показать свою доблесть. Может быть изготовлена ​​из металла, а может и нет.
+ent-ClothingMedalBase = medal
+    .desc = A medal to show your mettle. May or may not be made out of metal.
 ent-ClothingNeckBronzeheart = медаль бронзовое сердце
     .desc = Выдаётся членам экипажа за проявленную храбрость перед лицом опасности.
 ent-ClothingNeckGoldmedal = золотая медаль мастерства экипажа
@@ -16,3 +16,5 @@ ent-ClothingNeckSecuritymedal = медаль службы безопасност
     .desc = Вручается лучшему работнику отдела службы безопасности.
 ent-ClothingNeckClownmedal = медаль клоуна
     .desc = Вручается за лучшую шутку во Вселенной. ХОНК!
+ent-ClothingNeckMedalBase = медаль
+    .desc = Медаль, чтобы показать свою доблесть. Может быть изготовлена ​​из металла, а может и нет.

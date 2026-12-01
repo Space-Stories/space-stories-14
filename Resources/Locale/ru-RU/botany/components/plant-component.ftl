@@ -6,9 +6,11 @@ plant-component-something-already-growing-low-health-message = Растение 
 plant-component-plant-old-adjective = [color=red]старым и увядшим[/color]
 plant-component-plant-unhealthy-adjective = [color=red]нездоровым[/color]
 plant-component-dead-plant-matter-message = Он заполнен [color=red]мёртвыми растениями[/color].
-
-plant-component-light-improper-warning = Мигает [color=yellow]предупреждение о неподходящем освещении[/color].
-plant-component-heat-improper-warning = Мигает [color=orange]предупреждение о неподходящей температуре[/color].
-plant-component-pressure-improper-warning = Мигает [color=lightblue]предупреждение о неподходящем атмосферном давлении[/color].
-plant-component-gas-missing-warning = Мигает [color=cyan]предупреждение о неподходящем составе атмосферы[/color].
 plant-component-ligneous-cant-harvest-message = Растение слишком прочное, чтобы собрать его голыми руками.
+
+plant-component-improper-heat-warning = The plant's [color=orange]temperature conditions[/color] are unsuitable.
+plant-component-improper-pressure-warning = The plant's [color=lightblue]pressure conditions[/color] are unsuitable.
+plant-component-missing-gas-warning = The plant's [color=skyblue]gas conditions[/color] are unsuitable.
+plant-component-toxins-high-warning = The [color=mediumpurple]toxin level[/color] is dangerous for this plant.
+plant-component-weeds-high-warning = The [color=lightgreen]weed level[/color] is dangerous for this plant.
+plant-component-pests-high-warning = The [color=gray]pest level[/color] is dangerous for this plant.

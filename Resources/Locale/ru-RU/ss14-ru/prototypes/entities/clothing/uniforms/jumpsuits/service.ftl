@@ -57,3 +57,5 @@ ent-ClothingUniformJumpsuitLawyerGood = хороший адвокатский к
     .desc = Кричащий костюм, идеально подходящий УГОЛОВНОМУ адвокату!
 ent-ClothingUniformOveralls = комбинезон на лямках
     .desc = Отлично подходит для работы на открытом воздухе.
+ent-ClothingUniformJumpsuitVirtualIce = ice singer's sleeveless shirt
+    .desc = This sleeveless shirt was custom-made for a certain Taro Yamada to wear during performances and training sessions.

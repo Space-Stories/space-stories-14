@@ -82,5 +82,7 @@ ent-ActionChameleonController = Управление одеждой
     .desc = Быстро смените весь свой наряд!
 ent-ActionIntrinsicStore = Магазин
     .desc = Открыть магазин
+ent-ActionOpenVendingMachineInterface = Toggle UI
+    .desc = Select free gifts from your inventory!
 ent-ActionChangeVoiceMaskImplant = { ent-ActionChangeVoiceMask }
     .desc = { ent-ActionChangeVoiceMask.desc }

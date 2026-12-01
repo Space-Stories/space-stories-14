@@ -1,5 +1,9 @@
+ent-FireAxeCabinetConstructed = fire axe cabinet
+    .desc = There is a small label that reads "For Emergency use only" along with details for safe use of the axe. As if.
+    .suffix = Free Access
 ent-FireAxeCabinet = шкаф для пожарного топора
     .desc = Небольшая табличка гласит "Только для экстренных случаев" и содержит инструкцию по безопасной эксплуатации топора. Ага, конечно.
+    .suffix = Atmospherics
 ent-FireAxeCabinetOpen = { ent-FireAxeCabinet }
     .desc = { ent-FireAxeCabinet.desc }
     .suffix = Открытый

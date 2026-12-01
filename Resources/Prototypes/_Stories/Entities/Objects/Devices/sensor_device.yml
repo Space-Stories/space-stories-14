@@ -6,6 +6,7 @@
   components:
   - type: Sprite
     sprite: _Stories/Objects/Devices/scanner_command.rsi
-    state: icon
+    layers:
+    - state: icon
   - type: Item
     sprite: _Stories/Objects/Devices/scanner_command.rsi

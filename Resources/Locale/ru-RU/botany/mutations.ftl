@@ -1,8 +1,16 @@
-mutation-plant-kudzu = Оно растёт необычайно быстро и тонко.
-mutation-plant-ligneous = Его стебель одеревенел, для сбора нужен острый инструмент.
-mutation-plant-scream = Это растение кажется каким-то нервным.
 mutation-plant-sentient = Кажется, оно изучает окрестности.
 mutation-plant-slippery = Оно гладкое на ощупь.
-mutation-plant-unviable = Оно увядает и выглядит болезненно.
-mutation-plant-seedless = Его плоды не имеют семян.
-mutation-plant-sampled = Семена были взяты.
+
+mutation-plant-description-kudzu = It is growing unusually [color=crimson]fast and thin[/color].
+mutation-plant-description-ligneous = It is woody and will need a sharp tool to harvest.
+mutation-plant-description-scream = This plant seems nervous somehow.
+mutation-plant-description-unviable = It is [color=crimson]wilting and sickly[/color].
+mutation-plant-description-seedless = Its harvested produce is [color=crimson]seedless[/color].
+mutation-plant-description-sampled = It has already been sampled.
+
+mutation-plant-noun-kudzu = kudzu growth
+mutation-plant-noun-ligneous = ligneous growth
+mutation-plant-noun-scream = mandragora
+mutation-plant-noun-unviable = unviability
+mutation-plant-noun-seedless = seedlessness
+mutation-plant-noun-sampled = clip scarring

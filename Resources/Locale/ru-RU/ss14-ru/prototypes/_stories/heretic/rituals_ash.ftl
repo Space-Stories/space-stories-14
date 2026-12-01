@@ -1,0 +1,10 @@
+ent-STHereticRitualAshBlade = Пепельный клинок
+    .desc = Нож и спичка или зажигалка.
+ent-STHereticRitualAshenEyes = Пепельные глаза
+    .desc = Осколок стекла, свеча и пара глаз.
+ent-STHereticRitualMadnessMask = Маска безумия
+    .desc = Маска, четыре свечи, станбатон и печень.
+ent-STHereticRitualAshAscension = Обряд Повелителя пепла
+    .desc = Три горящих или сильно обожжённых тела.
+ent-STHereticRitualAshMantle = Обугленная мантия
+    .desc = Стол или любая верхняя одежда, любая маска и спичка или зажигалка.

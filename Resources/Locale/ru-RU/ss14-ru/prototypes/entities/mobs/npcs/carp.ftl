@@ -28,3 +28,6 @@ ent-MobShark = карпоакула
 ent-MobSharkSalvage = { ent-MobShark }
     .desc = { ent-MobShark.desc }
     .suffix = Подземелье
+ent-MobSharkDragon = { ent-MobShark }
+    .desc = { ent-MobShark.desc }
+    .suffix = DragonBrood

@@ -90,6 +90,12 @@ reagent-desc-lipozine = Химическое вещество, ускоряющ�
 reagent-name-omnizine = омнизин
 reagent-desc-omnizine = Смягчающая молочноватая жидкость с радужным оттенком. Известная теория заговора гласит, что его происхождение остаётся тайной, потому что раскрытие секрета его производства сделало бы большинство коммерческих фармацевтических препаратов ненужными.
 
+reagent-name-apotheosotic-enzymes = apotheosotic enzymes
+reagent-desc-apotheosotic-enzymes = An abrasive sickly-white extract, though it can shut any wound, it's indiscriminate in what it "fixes" attacking even the genetic coding of the body.
+
+reagent-name-apotheosotic-extract = apotheosotic extract
+reagent-desc-apotheosotic-extract = A clumpy powder synthesized from apotheosotic enzymes, highly useful in manufacturing advanced medicines.
+
 reagent-name-ultravasculine = ультраваскулин
 reagent-desc-ultravasculine = Сложный антитоксин, который быстро выводит токсины, вызывая при этом незначительное напряжение организма. Реагирует с гистамином, дублируя себя и одновременно вымывая его. Передозировка вызывает сильную боль.
 
@@ -157,3 +163,6 @@ reagent-desc-haloperidol = Выводит из организма большин
 
 reagent-name-heparin = гепарин
 reagent-desc-heparin = Обычно используется в качестве антикоагулянта. Затрудняет образование тромбов. При передозировке может вызвать внутреннее кровотечение.
+
+reagent-name-ignisol = ignisol
+reagent-desc-ignisol = A volatile medicinal extract that treats frostbite by rapidly raising body temperature. Highly flammable and can cause overheating when overdosed.

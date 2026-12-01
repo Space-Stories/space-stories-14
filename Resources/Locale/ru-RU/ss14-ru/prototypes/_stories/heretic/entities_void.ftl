@@ -1,0 +1,12 @@
+ent-STHereticBladeVoid = клинок Пустоты
+    .desc = Осколок застывшей тишины. Сломайте его, и Мансус унесёт вас прочь.
+ent-STHereticVoidIce = наледь Пустоты
+    .desc = Скользкая ледяная корка, оставленная Пустотой.
+ent-STHereticVoidFrostEffect = иней
+    .desc = Кружащиеся снежинки.
+ent-STHereticVoidPhaseIn = всплеск Пустоты
+    .desc = Пустота смыкается за прибывшим.
+ent-STHereticVoidPhaseOut = всплеск Пустоты
+    .desc = Пустота поглощает ушедшего.
+ent-STHereticVoidSnowflake = снежинка
+    .desc = Снежинка, летящая на ветру Пустоты.

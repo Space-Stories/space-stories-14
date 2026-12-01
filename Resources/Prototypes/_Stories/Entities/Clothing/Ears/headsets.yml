@@ -9,7 +9,7 @@
         key_slots:
           - STEncryptionKeyIAA
     - type: Sprite
-      sprite: Clothing/Ears/Headsets/servicesecurity.rsi
+      sprite: _Stories/Clothing/Ears/Headsets/juridical.rsi
 
 - type: entity
   parent: ClothingHeadset

@@ -1,0 +1,12 @@
+ent-STBaseHereticObjective = { ent-BaseObjective }
+    .desc = { ent-BaseObjective.desc }
+ent-STHereticObjectiveKnowledge = { ent-STBaseHereticObjective }
+    .desc = { ent-STBaseHereticObjective.desc }
+ent-STHereticObjectiveSacrifice = { ent-STBaseHereticObjective }
+    .desc = { ent-STBaseHereticObjective.desc }
+ent-STHereticObjectiveHeadSacrifice = { ent-STBaseHereticObjective }
+    .desc = { ent-STBaseHereticObjective.desc }
+ent-STHereticObjectiveSummon = { ent-STBaseHereticObjective }
+    .desc = { ent-STBaseHereticObjective.desc }
+ent-STHereticObjectiveServeMaster = Помогать хозяину
+    .desc = Служите еретику, который вас призвал.

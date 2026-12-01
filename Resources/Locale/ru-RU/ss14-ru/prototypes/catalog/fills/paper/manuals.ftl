@@ -7,3 +7,5 @@ ent-PaperAgrichemManual = руководство NT "АгроХимия это �
     .desc = Одиночный листок с инструкцией, который прилагался к набору.
 ent-PaperWrittenCombatBakeryKit = инструкции к набору боевой выпечки
     .desc = После прочтения съесть.
+ent-PaperWrittenSyndicateInstructions = covert operations reinforcement manual
+    .desc = A shorthand manual that details the essentials of your latest mission. Destroy after reading.
