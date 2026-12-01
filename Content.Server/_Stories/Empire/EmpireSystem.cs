@@ -1,5 +1,6 @@
 using Content.Server.Roles;
 using Content.Shared._Stories.Empire.Components;
+using Content.Shared.Roles;
 
 namespace Content.Server._Stories.Empire;
 

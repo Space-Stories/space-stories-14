@@ -1,0 +1,12 @@
+ent-STHereticRitualFleshBlade = Кровавый клинок
+    .desc = Нож и лужа крови.
+ent-STHereticRitualFleshImperfect = Несовершенный ритуал
+    .desc = Мак и труп на руне. Поднимает труп немым гулем; если у тела нет души, его может занять призрак.
+ent-STHereticRitualRawProphet = Сырой ритуал
+    .desc = Глаза, левая рука и лужа крови. Призывает Сырого пророка.
+ent-STHereticRitualStalker = Одинокий ритуал
+    .desc = Три куска мяса, ручка и лист бумаги. Призывает Сталкера.
+ent-STHereticRitualFleshAscension = Последний гимн жреца
+    .desc = Четыре трупа гуманоидов на руне.
+ent-STHereticRitualFleshMantle = Извивающиеся объятия
+    .desc = Стол или любая верхняя одежда, любая маска и лужа крови.

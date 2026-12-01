@@ -1,6 +1,4 @@
-ent-AirlockExternal = { ent-AirlockRCDResistant }
+ent-AirlockExternal = external airlock
     .desc = Он открывается, он закрывается, он может раздавить вас, а за ним лишь космос.
-    .suffix = Внешний
-ent-AirlockExternalGlass = { ent-AirlockExternal }
+ent-AirlockExternalGlass = external glass airlock
     .desc = { ent-AirlockExternal.desc }
-    .suffix = Внешний, Стеклянный

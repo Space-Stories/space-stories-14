@@ -29,6 +29,12 @@ class SS14YamlLoader(SafeLoader):
     pass
 
 
+@dataclass(slots=True)
+class _CreateVariants:
+    values: Optional[List] = None
+    sequences: Optional[List] = None
+
+
 def construct_undefined(loader, tag_suffix, node):
     if isinstance(node, yaml.ScalarNode):
         return loader.construct_scalar(node)
@@ -39,6 +45,17 @@ def construct_undefined(loader, tag_suffix, node):
     return None
 
 
+def construct_create_variants(loader, node):
+    if isinstance(node, yaml.MappingNode):
+        data = loader.construct_mapping(node, deep=True)
+        return _CreateVariants(
+            values=data.get("values"),
+            sequences=data.get("sequences"),
+        )
+    return construct_undefined(loader, "type:CreateVariants", node)
+
+
+SS14YamlLoader.add_constructor("!type:CreateVariants", construct_create_variants)
 SS14YamlLoader.add_multi_constructor("!", construct_undefined)
 
 
@@ -849,38 +866,68 @@ class LocalizationManager:
                         raw_name = item.get("name")
                         raw_desc = item.get("description") or item.get("desc")
                         raw_suffix = item.get("suffix")
+                        parent_raw = item.get("parent")
+                        if parent_raw is None:
+                            parent_raw = item.get("parents", [])
 
-                        parent_raw = item.get("parent") or item.get("parents", [])
-                        if isinstance(parent_raw, list):
-                            parents = [str(p) for p in parent_raw]
-                        elif parent_raw is not None:
-                            parents = [str(parent_raw)]
+                        if isinstance(raw_id, _CreateVariants):
+                            id_list = raw_id.values or []
                         else:
-                            parents = []
+                            id_list = [raw_id]
 
-                        entries.append(
-                            PrototypeEntry(
-                                id=str(raw_id),
-                                parents=parents,
-                                name=str(raw_name) if raw_name is not None else None,
-                                desc=str(raw_desc) if raw_desc is not None else None,
-                                suffix=str(raw_suffix)
-                                if raw_suffix is not None
-                                else None,
-                                resolved_name=str(raw_name)
-                                if raw_name is not None
-                                else None,
-                                resolved_desc=str(raw_desc)
-                                if raw_desc is not None
-                                else None,
-                                resolved_suffix=str(raw_suffix)
-                                if raw_suffix is not None
-                                else None,
-                                filepath=str(filepath),
-                                file_index=idx,
+                        def resolve_variant_scalar(val, v_idx: int):
+                            if isinstance(val, _CreateVariants) and val.values is not None:
+                                return val.values[v_idx] if v_idx < len(val.values) else None
+                            return val
+
+                        for v_idx, variant_id in enumerate(id_list):
+                            if variant_id is None:
+                                continue
+
+                            v_name = resolve_variant_scalar(raw_name, v_idx)
+                            v_desc = resolve_variant_scalar(raw_desc, v_idx)
+                            v_suffix = resolve_variant_scalar(raw_suffix, v_idx)
+
+                            if isinstance(parent_raw, _CreateVariants):
+                                if parent_raw.sequences is not None and v_idx < len(parent_raw.sequences):
+                                    v_parent_raw = parent_raw.sequences[v_idx]
+                                elif parent_raw.values is not None and v_idx < len(parent_raw.values):
+                                    v_parent_raw = parent_raw.values[v_idx]
+                                else:
+                                    v_parent_raw = []
+                            else:
+                                v_parent_raw = parent_raw
+
+                            if isinstance(v_parent_raw, list):
+                                parents = [str(p) for p in v_parent_raw]
+                            elif v_parent_raw is not None:
+                                parents = [str(v_parent_raw)]
+                            else:
+                                parents = []
+
+                            entries.append(
+                                PrototypeEntry(
+                                    id=str(variant_id),
+                                    parents=parents,
+                                    name=str(v_name) if v_name is not None else None,
+                                    desc=str(v_desc) if v_desc is not None else None,
+                                    suffix=str(v_suffix)
+                                    if v_suffix is not None
+                                    else None,
+                                    resolved_name=str(v_name)
+                                    if v_name is not None
+                                    else None,
+                                    resolved_desc=str(v_desc)
+                                    if v_desc is not None
+                                    else None,
+                                    resolved_suffix=str(v_suffix)
+                                    if v_suffix is not None
+                                    else None,
+                                    filepath=str(filepath),
+                                    file_index=idx,
+                                )
                             )
-                        )
-                        idx += 1
+                            idx += 1
         except Exception:
             pass
         return entries
@@ -1079,7 +1126,7 @@ class LocalizationManager:
             files_to_write[ftl_path] = file_entries
 
         for key, (entry, old_path) in global_entries.items():
-            if key not in used_keys and key not in external_keys:
+            if key not in used_keys and key not in external_keys and "{" not in key:
                 valid_ftls.add(old_path)
                 if old_path not in files_to_write:
                     files_to_write[old_path] = {}

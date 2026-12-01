@@ -33134,7 +33134,6 @@ entities:
       pos: 14.5,-4.5
     - type: FaxMachine
       name: Medical
-      destinationAddress: Medical
   - uid: 5295
     components:
     - type: Transform
@@ -33149,7 +33148,6 @@ entities:
       pos: -17.5,-25.5
     - type: FaxMachine
       name: Science
-      destinationAddress: Science
   - uid: 5297
     components:
     - type: Transform
@@ -33164,7 +33162,6 @@ entities:
       pos: 13.5,12.5
     - type: FaxMachine
       name: Cargo
-      destinationAddress: Cargo
   - uid: 5299
     components:
     - type: Transform
@@ -33179,7 +33176,6 @@ entities:
       pos: 1.5,32.5
     - type: FaxMachine
       name: Bridge
-      destinationAddress: Bridge
 - proto: FaxMachineCaptain
   entities:
   - uid: 5301

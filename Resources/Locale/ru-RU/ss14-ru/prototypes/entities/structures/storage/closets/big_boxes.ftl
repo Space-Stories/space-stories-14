@@ -1,9 +1,9 @@
-ent-BaseBigBox = картонная коробка
-    .desc = А? Просто коробка...
-ent-StealthBox = { ent-BaseBigBox }
+ent-BigBox = cardboard box
+    .desc = Huh? Just a box...
+ent-StealthBox = { ent-BigBox }
     .desc = Kept ya waiting, huh?
     .suffix = Невидимость
-ent-BigBox = { ent-BaseBigBox }
-    .desc = { ent-BaseBigBox.desc }
 ent-GhostBox = призрачная коробка
     .desc = Остерегайтесь!
+ent-BaseBigBox = картонная коробка
+    .desc = А? Просто коробка...

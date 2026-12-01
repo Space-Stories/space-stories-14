@@ -76002,7 +76002,6 @@ entities:
       pos: 17.5,-20.5
     - type: FaxMachine
       name: Atmospherics
-      destinationAddress: Atmospherics
   - uid: 10495
     components:
     - type: Transform
@@ -76010,7 +76009,6 @@ entities:
       pos: -50.5,-15.5
     - type: FaxMachine
       name: Lawyer
-      destinationAddress: Lawyer
   - uid: 10496
     components:
     - type: Transform
@@ -76018,7 +76016,6 @@ entities:
       pos: -54.5,-29.5
     - type: FaxMachine
       name: Reporter
-      destinationAddress: Reporter
   - uid: 10497
     components:
     - type: Transform
@@ -76026,7 +76023,6 @@ entities:
       pos: -26.5,-36.5
     - type: FaxMachine
       name: Chapel
-      destinationAddress: Chapel
   - uid: 10498
     components:
     - type: Transform
@@ -76034,7 +76030,6 @@ entities:
       pos: 33.5,15.5
     - type: FaxMachine
       name: Quartermaster
-      destinationAddress: Quartermaster
   - uid: 10499
     components:
     - type: Transform
@@ -76047,7 +76042,6 @@ entities:
       pos: 70.5,-20.5
     - type: FaxMachine
       name: Research Director
-      destinationAddress: Research Director
   - uid: 10501
     components:
     - type: Transform
@@ -76055,7 +76049,6 @@ entities:
       pos: -17.5,-17.5
     - type: FaxMachine
       name: Library
-      destinationAddress: Library
   - uid: 10502
     components:
     - type: Transform
@@ -76063,7 +76056,6 @@ entities:
       pos: -25.5,25.5
     - type: FaxMachine
       name: Detective
-      destinationAddress: Detective
   - uid: 10503
     components:
     - type: Transform
@@ -76071,7 +76063,6 @@ entities:
       pos: 44.5,-32.5
     - type: FaxMachine
       name: Bridge
-      destinationAddress: Bridge
   - uid: 10504
     components:
     - type: Transform
@@ -76079,7 +76070,6 @@ entities:
       pos: 50.5,-5.5
     - type: FaxMachine
       name: Medical
-      destinationAddress: Medical
   - uid: 10505
     components:
     - type: Transform

@@ -4,6 +4,9 @@ signal-port-description-autoclose = Переключает, должно ли у
 signal-port-name-toggle = Переключить
 signal-port-description-toggle = Переключает состояние устройства.
 
+signal-port-name-dock-toggle = Toggle docking
+signal-port-description-dock-toggle = Enables the docking clamp of a device when HIGH.
+
 signal-port-name-on-receiver = Вкл
 signal-port-description-on-receiver = Включает устройство.
 

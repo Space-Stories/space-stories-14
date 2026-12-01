@@ -6,12 +6,16 @@ using Content.Server.GameTicking.Rules;
 using Content.Server.Station.Systems;
 using Content.Shared._Stories.Heretic;
 using Content.Shared._Stories.Heretic.Components;
+using Content.Shared.Antag;
 using Content.Shared.Atmos;
+using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.GameTicking.Rules;
 using Content.Shared.Maps;
 using Content.Shared.Mind;
 using Content.Shared.Physics;
 using Content.Shared.Shuttles.Components;
+using Content.Shared.Station.Systems;
 using Robust.Shared.Map;
 
 namespace Content.Server._Stories.Heretic;
@@ -66,10 +70,10 @@ public sealed partial class StoriesHereticRuleSystem : GameRuleSystem<StoriesHer
 
         for (var i = 0; i < rule.TileAttempts; i++)
         {
-            if (!TryFindRandomTile(out var index, out var station, out var grid, out coords))
+            if (!_station.TryFindRandomTile(out var index, out var station, out var grid, out coords))
                 continue;
 
-            if (!IsOnStationMap(station.Value, grid))
+            if (station == null || grid == null || !IsOnStationMap(station.Value, grid.Value.Owner))
                 continue;
 
             if (_turf.GetTileRef(coords) is not { } tile || _turf.IsSpace(tile))
@@ -78,7 +82,7 @@ public sealed partial class StoriesHereticRuleSystem : GameRuleSystem<StoriesHer
             if (_turf.IsTileBlocked(tile, CollisionGroup.Impassable))
                 continue;
 
-            if (!IsBreathable(_atmosphere.GetTileMixture(grid, null, index), rule.MinOxygenPressure))
+            if (!IsBreathable(_atmosphere.GetTileMixture(grid.Value.Owner, null, index), rule.MinOxygenPressure))
                 continue;
 
             return true;
@@ -114,14 +118,11 @@ public sealed partial class StoriesHereticRuleSystem : GameRuleSystem<StoriesHer
                && oxygen >= minOxygenPressure;
     }
 
-    protected override void AppendRoundEndText(EntityUid uid,
-        StoriesHereticRuleComponent component,
-        GameRuleComponent gameRule,
-        ref RoundEndTextAppendEvent args)
+    protected override void AppendRoundEndText(Entity<StoriesHereticRuleComponent> rule, ref RoundEndTextAppendEvent args)
     {
-        base.AppendRoundEndText(uid, component, gameRule, ref args);
+        base.AppendRoundEndText(rule, ref args);
 
-        var heretics = _antag.GetAntagIdentifiers(uid).ToList();
+        var heretics = _antag.GetAntagIdentifiers(rule.Owner).ToList();
         args.AddLine(Loc.GetString("stories-heretic-round-end-count", ("count", heretics.Count)));
 
         foreach (var (mindId, data, name) in heretics)

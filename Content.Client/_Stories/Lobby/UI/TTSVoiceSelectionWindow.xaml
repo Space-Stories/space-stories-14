@@ -23,7 +23,7 @@
             />
         </ScrollContainer>
 
-        <controls:HighDivider />
+        <controls:Separator StyleClasses="HighDivider" />
 
         <ScrollContainer VerticalExpand="True" HorizontalExpand="True">
             <Control Name="TabsContent" HorizontalExpand="True" VerticalExpand="True" />

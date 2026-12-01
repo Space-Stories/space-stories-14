@@ -4,14 +4,12 @@ using Content.Shared.EntityEffects.Effects;
 
 namespace Content.Server.EntityEffects.Effects;
 
-[Virtual]
-public partial class Revert : SharedRevert
+public sealed partial class RevertEntityEffectSystem : EntityEffectSystem<MetaDataComponent, Revert>
 {
-    public override void RaiseEvent(EntityUid target, IEntityEffectRaiser raiser, float scale, EntityUid? user)
-    {
-        var entityManager = IoCManager.Resolve<IEntityManager>();
-        var polySystem = entityManager.System<PolymorphSystem>();
+    [Dependency] private PolymorphSystem _polymorph = default!;
 
-        polySystem.Revert(target);
+    protected override void Effect(Entity<MetaDataComponent> entity, ref EntityEffectEvent<Revert> args)
+    {
+        _polymorph.Revert(entity.Owner);
     }
 }

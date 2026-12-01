@@ -1,4 +1,4 @@
-- type: reagentIcon
+- type: statusIcon
   id: STCorpiumReady
   priority: 11
   locationPreference: Right
@@ -10,7 +10,7 @@
     sprite: /Textures/_Stories/Interface/Misc/job_icons.rsi
     state: CorpiumReady
 
-- type: reagentIcon
+- type: statusIcon
   id: STCorpiumInfected
   priority: 11
   locationPreference: Right

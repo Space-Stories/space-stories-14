@@ -1,14 +1,17 @@
+using System.Collections.ObjectModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.GameTicking;
 using Content.Server.RoundEnd;
 using Content.Server.StationEvents.Components;
 using Content.Shared.CCVar;
+using Content.Shared.EntityTable;
+using Content.Shared.EntityTable.EntitySelectors;
+using Content.Shared.GameTicking.Components;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Content.Shared.EntityTable.EntitySelectors;
-using Content.Shared.EntityTable;
 
 namespace Content.Server.StationEvents;
 
@@ -18,7 +21,7 @@ public sealed partial class EventManagerSystem : EntitySystem
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private EntityTableSystem _entityTable = default!;
-    [Dependency] public GameTicker GameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
 
     public bool EventsEnabled { get; private set; }
@@ -64,7 +67,7 @@ public sealed partial class EventManagerSystem : EntitySystem
         // This picks the event. Arguably we should be doing this with GetSpawns but that would be a massive amount of YAML slop.
         // Or you'd need a new table prototype which inherits from EntityTables with its own logic for events.
         // It's a ton of effort that only results in Events being able to use GroupSelectors so not worth it unless you're insane.
-        if (FindEvent(limitedEvents) is not { } randomLimitedEvent)
+        if (FindEvent(limitedEvents.Value) is not { } randomLimitedEvent)
         {
             Log.Warning("The selected random event is null!");
             return;
@@ -76,7 +79,7 @@ public sealed partial class EventManagerSystem : EntitySystem
             return;
         }
 
-        GameTicker.AddGameRule(randomLimitedEvent);
+        _gameTicker.AddGameRule(randomLimitedEvent);
     }
 
     /// <summary>
@@ -92,10 +95,10 @@ public sealed partial class EventManagerSystem : EntitySystem
         return ListLimitedEvents(selectedEvents, currentTime, playerCount);
     }
 
-    /// <inheritdoc cref="TryBuildLimitedEvents(IEnumerable{EntProtoId},out Dictionary{EntityPrototype,StationEventComponent},TimeSpan?,int?)"/>
+    /// <inheritdoc cref="TryBuildLimitedEvents(IEnumerable{EntProtoId},out EventTable?,TimeSpan?,int?)"/>
     public bool TryBuildLimitedEvents(
         EntityTableSelector limitedEventsTable,
-        out Dictionary<EntityPrototype, StationEventComponent> limitedEvents,
+        [NotNullWhen(true)] out EventTable? limitedEvents,
         TimeSpan? currentTime = null,
         int? playerCount = null)
     {
@@ -114,9 +117,9 @@ public sealed partial class EventManagerSystem : EntitySystem
         playerCount ??= _playerManager.PlayerCount;
 
         // playerCount does a lock so we'll just keep the variable here
-        currentTime ??= GameTicker.RoundDuration();
+        currentTime ??= _gameTicker.RoundDuration();
 
-        var totalWeight = 0f;
+        var totalWeight = 0d;
 
         foreach (var (eventId, prob) in selectedEvents)
         {
@@ -158,30 +161,25 @@ public sealed partial class EventManagerSystem : EntitySystem
     /// <returns>Returns true if the provided EntProtoId list has at least one prototype with a StationEventComp that can successfully run!</returns>
     public bool TryBuildLimitedEvents(
         IEnumerable<EntProtoId> selectedEvents,
-        out Dictionary<EntityPrototype, StationEventComponent> limitedEvents,
+        [NotNullWhen(true)] out EventTable? limitedEvents,
         TimeSpan? currentTime = null,
         int? playerCount = null)
     {
-        limitedEvents = new Dictionary<EntityPrototype, StationEventComponent>();
+        var events = new List<(EntityPrototype, float)>();
+        var weight = 0d;
 
         playerCount ??= _playerManager.PlayerCount;
 
         // playerCount does a lock so we'll just keep the variable here
-        currentTime ??= GameTicker.RoundDuration();
+        currentTime ??= _gameTicker.RoundDuration();
 
         foreach (var eventid in selectedEvents)
         {
-            if (GameTicker.IsIgnored(eventid))
-                continue;
-
             if (!ProtoMan.Resolve(eventid, out var eventproto))
             {
                 Log.Warning("An event ID has no prototype index!");
                 continue;
             }
-
-            if (limitedEvents.ContainsKey(eventproto)) // This stops it from dying if you add duplicate entries in a fucked table
-                continue;
 
             if (eventproto.Abstract)
                 continue;
@@ -192,12 +190,17 @@ public sealed partial class EventManagerSystem : EntitySystem
             if (!CanRun(eventproto, stationEvent, playerCount.Value, currentTime.Value))
                 continue;
 
-            limitedEvents.Add(eventproto, stationEvent);
+            events.Add((eventproto, stationEvent.Weight));
+            weight += stationEvent.Weight;
         }
 
-        if (!limitedEvents.Any())
+        if (!events.Any())
+        {
+            limitedEvents = null;
             return false;
+        }
 
+        limitedEvents = new EventTable(events.AsReadOnly(), weight);
         return true;
     }
 
@@ -207,7 +210,7 @@ public sealed partial class EventManagerSystem : EntitySystem
     public string? PickRandomEvent()
     {
         var availableEvents = AvailableEvents();
-        Log.Info($"Picking from {availableEvents.Count} total available events");
+        Log.Info($"Picking from {availableEvents.Events.Count()} total available events");
         return FindEvent(availableEvents);
     }
 
@@ -215,28 +218,22 @@ public sealed partial class EventManagerSystem : EntitySystem
     /// Pick a random event from the available events at this time, also considering their weightings.
     /// </summary>
     /// <returns></returns>
-    public string? FindEvent(Dictionary<EntityPrototype, StationEventComponent> availableEvents)
+    // TODO: Make this private :V
+    public string? FindEvent(EventTable events)
     {
-        if (availableEvents.Count == 0)
+        if (events.Weight <= 0)
         {
             Log.Warning("No events were available to run!");
             return null;
         }
 
-        var sumOfWeights = 0.0f;
+        var target = _random.NextDouble(0, events.Weight);
 
-        foreach (var stationEvent in availableEvents.Values)
+        foreach (var (proto, weight) in events.Events)
         {
-            sumOfWeights += stationEvent.Weight;
-        }
+            target -= weight;
 
-        sumOfWeights = _random.NextFloat(sumOfWeights);
-
-        foreach (var (proto, stationEvent) in availableEvents)
-        {
-            sumOfWeights -= stationEvent.Weight;
-
-            if (sumOfWeights <= 0.0f)
+            if (target <= 0)
             {
                 return proto.ID;
             }
@@ -252,26 +249,28 @@ public sealed partial class EventManagerSystem : EntitySystem
     /// <param name="playerCountOverride">Override for player count, if using this to simulate events rather than in an actual round.</param>
     /// <param name="currentTimeOverride">Override for round time, if using this to simulate events rather than in an actual round.</param>
     /// <returns></returns>
-    public Dictionary<EntityPrototype, StationEventComponent> AvailableEvents(
+    public EventTable AvailableEvents(
         int? playerCountOverride = null,
         TimeSpan? currentTimeOverride = null)
     {
         var playerCount = playerCountOverride ?? _playerManager.PlayerCount;
 
         // playerCount does a lock so we'll just keep the variable here
-        var currentTime = currentTimeOverride ?? GameTicker.RoundDuration();
+        var currentTime = currentTimeOverride ?? _gameTicker.RoundDuration();
 
-        var result = new Dictionary<EntityPrototype, StationEventComponent>();
+        var result = new List<(EntityPrototype, float)>();
+        var weight = 0d;
 
         foreach (var (proto, stationEvent) in AllEvents())
         {
             if (CanRun(proto, stationEvent, playerCount, currentTime))
             {
-                result.Add(proto, stationEvent);
+                weight += stationEvent.Weight;
+                result.Add((proto, stationEvent.Weight));
             }
         }
 
-        return result;
+        return new EventTable(result.AsReadOnly(), weight);
     }
 
     /// <summary>
@@ -303,31 +302,10 @@ public sealed partial class EventManagerSystem : EntitySystem
         return allEvents;
     }
 
-    public int GetOccurrences(EntityPrototype stationEvent)
-    {
-        return GetOccurrences(stationEvent.ID);
-    }
-
-    private int GetOccurrences(string stationEvent)
-    {
-        return GameTicker.AllPreviousGameRules.Count(p => p.Item2 == stationEvent);
-    }
-
-    public TimeSpan TimeSinceLastEvent(EntityPrototype stationEvent)
-    {
-        foreach (var (time, rule) in GameTicker.AllPreviousGameRules.Reverse())
-        {
-            if (rule == stationEvent.ID)
-                return time;
-        }
-
-        return TimeSpan.Zero;
-    }
-
     // Stories-Antag-Start
     public bool IsAnyEventOfCategoryActive(StationEventCategory category)
     {
-        foreach (var ruleEntity in GameTicker.GetActiveGameRules())
+        foreach (var ruleEntity in _gameTicker.GetActiveGameRules())
         {
             if (TryComp<StationEventComponent>(ruleEntity, out var stationEvent) && stationEvent.Category == category)
                 return true;
@@ -340,12 +318,14 @@ public sealed partial class EventManagerSystem : EntitySystem
     {
         var count = 0;
         var allEvents = AllEvents();
-        foreach (var (_, ruleId) in GameTicker.AllPreviousGameRules)
+        foreach (var rule in _gameTicker.GetAllRoundGameRules())
         {
-            var cleanId = ruleId.EndsWith(" (Pending)") ? ruleId[..^10] : ruleId;
+            if (Deleted(rule.Uid) || MetaData(rule.Uid).EntityPrototype?.ID is not { } id)
+                continue;
+
             foreach (var (proto, stationEvent) in allEvents)
             {
-                if (proto.ID == cleanId && stationEvent.Category == category)
+                if (proto.ID == id && stationEvent.Category == category)
                 {
                     count++;
                     break;
@@ -359,14 +339,18 @@ public sealed partial class EventManagerSystem : EntitySystem
     public TimeSpan TimeSinceLastEventOfCategory(StationEventCategory category)
     {
         var allEvents = AllEvents();
-        foreach (var (time, ruleId) in GameTicker.AllPreviousGameRules.Reverse())
+        var allRules = _gameTicker.GetAllRoundGameRules();
+        for (var i = allRules.Count - 1; i >= 0; i--)
         {
-            var cleanId = ruleId.EndsWith(" (Pending)") ? ruleId[..^10] : ruleId;
+            var rule = allRules[i];
+            if (Deleted(rule.Uid) || MetaData(rule.Uid).EntityPrototype?.ID is not { } id)
+                continue;
+
             foreach (var (proto, stationEvent) in allEvents)
             {
-                if (proto.ID == cleanId && stationEvent.Category == category)
+                if (proto.ID == id && stationEvent.Category == category)
                 {
-                    return time;
+                    return rule.StartTime;
                 }
             }
         }
@@ -377,9 +361,6 @@ public sealed partial class EventManagerSystem : EntitySystem
 
     private bool CanRun(EntityPrototype prototype, StationEventComponent stationEvent, int playerCount, TimeSpan currentTime)
     {
-        if (GameTicker.IsGameRuleActive(prototype.ID))
-            return false;
-
         // Stories-Antag-Start
         if (stationEvent.Category == StationEventCategory.MajorAntag)
         {
@@ -398,33 +379,54 @@ public sealed partial class EventManagerSystem : EntitySystem
         }
         // Stories-Antag-End
 
-        if (stationEvent.MaxOccurrences.HasValue && GetOccurrences(prototype) >= stationEvent.MaxOccurrences.Value)
-        {
-            return false;
-        }
-
+        // Do the really simple comparisons BEFORE we create an IEnumerable for GameRules :V
         if (playerCount < stationEvent.MinimumPlayers)
-        {
             return false;
+
+        if (currentTime < TimeSpan.FromMinutes(stationEvent.EarliestStart))
+            return false;
+
+        if (_gameTicker.IsIgnored(prototype))
+            return false;
+
+        // Slightly slower if we don't care about MaxOccurrences, but that's not a huge issue in the context of the event scheduler.
+        var count = 0;
+        var lastRun = TimeSpan.Zero;
+        var ruleQuery = EntityQueryEnumerator<GameRuleComponent, MetaDataComponent>();
+        while (ruleQuery.MoveNext(out var uid, out var rule, out var meta))
+        {
+            if (meta.EntityPrototype?.ID != prototype.ID)
+                continue;
+
+            count++;
+            if (!_gameTicker.IsGameRuleAdded((uid, rule)))
+            {
+                // Rule hasn't started yet so run as if it starts right now!
+                lastRun = currentTime;
+            }
+            else if (lastRun < rule.ActivatedAt)
+                lastRun = rule.ActivatedAt;
         }
 
-        if (currentTime != TimeSpan.Zero && currentTime.TotalMinutes < stationEvent.EarliestStart)
-        {
+        if (stationEvent.MaxOccurrences is { } maxOccurrences && count >= maxOccurrences)
             return false;
-        }
 
-        var lastRun = TimeSinceLastEvent(prototype);
-        if (lastRun != TimeSpan.Zero && currentTime.TotalMinutes <
-            stationEvent.ReoccurrenceDelay + lastRun.TotalMinutes)
-        {
+        if (count > 0 && currentTime < TimeSpan.FromMinutes(stationEvent.ReoccurrenceDelay) + lastRun)
             return false;
-        }
 
-        if (_roundEnd.IsRoundEndRequested() && !stationEvent.OccursDuringRoundEnd && !_roundEnd.CanCallOrRecall())
-        {
-            return false;
-        }
-
-        return true;
+        return !_roundEnd.IsRoundEndRequested() || stationEvent.OccursDuringRoundEnd || _roundEnd.CanCallOrRecall();
     }
+}
+
+/// <summary>
+/// A simple struct which stores a table of events with given weights, and the total weight of the events.
+/// It's recommended to randomize this table before use.
+/// </summary>
+/// <param name="events">Array of events this table has, along with their weights.</param>
+/// <param name="weight">Total Weight of the events.</param>
+public readonly struct EventTable(ReadOnlyCollection<(EntityPrototype, float)> events, double weight)
+{
+    public readonly ReadOnlyCollection<(EntityPrototype, float)> Events = events;
+
+    public readonly double Weight = weight;
 }

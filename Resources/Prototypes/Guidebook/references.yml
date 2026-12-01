@@ -7,8 +7,7 @@
   - Chemicals
   - Drinks
   - FoodRecipes
-  - Writing
-  - SpaceLaw # Stories
+  - Lawsets
 
 - type: guideEntry
   id: Drinks
@@ -127,11 +126,6 @@
   name: guide-entry-secret-recipes
   text: "/ServerInfo/_Stories/Guidebook/Service/SecretRecipes.xml"
   filterEnabled: True
-
-- type: guideEntry
-  id: Writing
-  name: guide-entry-writing
-  text: "/ServerInfo/_Stories/Guidebook/Writing.xml"
 
 - type: guideEntry
   id: Lawsets

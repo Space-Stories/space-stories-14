@@ -12,7 +12,7 @@
                 <Button Name="QuitButton" Text="{Loc 'queue-quit'}"
                         HorizontalAlignment="Right" HorizontalExpand="True" />
             </BoxContainer>
-            <controls:HighDivider />
+            <controls:Separator StyleClasses="HighDivider" />
             <BoxContainer Orientation="Vertical" VerticalExpand="True" Margin="0 20 0 0">
                 <BoxContainer Orientation="Vertical">
                     <BoxContainer Orientation="Vertical" VerticalExpand="True">

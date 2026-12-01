@@ -11,8 +11,30 @@
       sprite: _Stories/Structures/Walls/shuttle_sp.rsi
       state: full
     - type: IconSmooth
-      key: walls
-      base: state
+      key: walls-shuttle
+      states:
+      - !type:CornerSpriteSmoothing
+        mask:
+        - walls-shuttle
+        - windows
+        - windows-reinf
+        - windows-tinted
+        - windows-plasma
+        - windows-plasma-reinf
+        - windows-uranium
+        - windows-uranium-reinf
+        - windows-exo
+        - windows-shuttle
+        - windows-plastitanium
+        - windows-regal
+        - walls-exo
+        - walls-plastitanium
+        - walls-material
+        - walls-marble
+        - walls
+        - grilles
+        - doors
+        base: state
     - type: Appearance
     - type: GenericVisualizer
       visuals:
@@ -53,8 +75,30 @@
     - type: Icon
       sprite: _Stories/Structures/Walls/shuttleinterior_sp.rsi
     - type: IconSmooth
-      key: walls
-      base: state
+      key: walls-shuttle
+      states:
+      - !type:CornerSpriteSmoothing
+        mask:
+        - walls-shuttle
+        - windows
+        - windows-reinf
+        - windows-tinted
+        - windows-plasma
+        - windows-plasma-reinf
+        - windows-uranium
+        - windows-uranium-reinf
+        - windows-exo
+        - windows-shuttle
+        - windows-plastitanium
+        - windows-regal
+        - walls-exo
+        - walls-plastitanium
+        - walls-material
+        - walls-marble
+        - walls
+        - grilles
+        - doors
+        base: state
     - type: Reflect
       reflectProb: 1
 
@@ -74,9 +118,16 @@
       sprite: _Stories/Structures/Walls/shuttle_diagonal_sp.rsi
       state: state0
     - type: IconSmooth
-      mode: Diagonal
       key: walls
-      base: state
+      states:
+      - !type:DiagonalSpriteSmoothing
+        mask:
+        - walls
+        - windows
+        - grilles
+        - marble
+        - doors
+        base: state
     - type: Icon
       sprite: _Stories/Structures/Walls/shuttle_diagonal_sp.rsi
       state: state0

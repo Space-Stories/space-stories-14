@@ -7,3 +7,7 @@ tray-component-water-low-warning = [color=red]Низкий[/color] уровен�
 tray-component-nutrient-low-warning = [color=red]Низкий[/color] уровень [color=orange]питательных веществ[/color]!
 tray-component-toxin-high-level-warning = Горит [color=red]предупреждение уровня токсичности[/color].
 tray-component-pest-high-level-warning = Он заполнен [color=gray]маленькими червячками[/color]!
+tray-component-plant-improper-heat-warning = The [color=orange]improper temperature level alert[/color] is blinking.
+tray-component-plant-improper-pressure-warning = The [color=lightblue]improper environment pressure alert[/color] is blinking.
+tray-component-plant-missing-gas-warning = The [color=skyblue]improper gas environment alert[/color] is blinking.
+tray-component-plant-health-warning = The [color=red]health alert[/color] is blinking.

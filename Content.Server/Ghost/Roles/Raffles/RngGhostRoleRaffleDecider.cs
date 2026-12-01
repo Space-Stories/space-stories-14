@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using JetBrains.Annotations;
 using Content.Server._Stories.Sponsors;
 using Robust.Shared.Player;

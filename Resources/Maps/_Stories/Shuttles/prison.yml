@@ -5598,7 +5598,7 @@ entities:
         747:
         - - Pressed
           - Toggle
-    - type: WirelessNetworkConnection
+    - type: WirelessNetwork
       range: 50
 - proto: Shiv
   entities:

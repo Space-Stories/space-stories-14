@@ -1,24 +1,28 @@
 - type: vendingMachineInventory
   id: MagiVendInventory
   startingInventory:
-    ClothingHeadHatWizard: 3
-    ClothingOuterWizard: 3
-    ClothingHeadHatRedwizard: 3
+    ClothingHeadHatWizardAbyss: 3
+    ClothingOuterWizardAbyss: 3
+    ClothingHeadHatWizardBlue: 3
+    ClothingOuterWizardBlue: 3
+    ClothingHeadHatWizardRed: 3
     ClothingOuterWizardRed: 3
-    ClothingHeadHatVioletwizard: 3
+    ClothingHeadHatWizardViolet: 3
     ClothingOuterWizardViolet: 3
     ClothingHeadHelmetWizardHelm: 3
-    ClothingShoesWizard: 9
+    ClothingShoesSandalsBrown: 9
     #TODO:
     #only missing staff
     #and if wizarditis reagent when hacked if we want this.
   prices: # Stories-Economy
-    ClothingHeadHatWizard: 60
-    ClothingOuterWizard: 100
+    ClothingHeadHatWizardAbyss: 60
+    ClothingOuterWizardAbyss: 100
+    ClothingHeadHatWizardBlue: 60
+    ClothingOuterWizardBlue: 100
     ClothingHeadHatWizardFake: 50
-    ClothingHeadHatRedwizard: 60
+    ClothingHeadHatWizardRed: 60
     ClothingOuterWizardRed: 100
-    ClothingHeadHatVioletwizard: 60
+    ClothingHeadHatWizardViolet: 60
     ClothingOuterWizardViolet: 100
     ClothingHeadHelmetWizardHelm: 80
-    ClothingShoesWizard: 50
+    ClothingShoesSandalsBrown: 50

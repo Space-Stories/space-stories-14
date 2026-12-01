@@ -8,7 +8,7 @@
     Wirecutter: 3
     Wrench: 3
     Screwdriver: 3
-    trayScanner: 3
+    TRayScanner: 3
     NetworkConfigurator: 3
     GasAnalyzer: 3
     FlashlightLantern: 5
@@ -27,7 +27,7 @@
     Wirecutter: 40
     Wrench: 40
     Screwdriver: 40
-    trayScanner: 50
+    TRayScanner: 50
     NetworkConfigurator: 80
     GasAnalyzer: 80
     FlashlightLantern: 25

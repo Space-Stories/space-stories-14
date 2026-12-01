@@ -1,0 +1,12 @@
+ent-STHereticRitualBase = { "" }
+    .desc = { "" }
+ent-STHereticRitualKnowledge = Ритуал знаний
+    .desc = Соберите четыре предмета, которых требует Мансус. Можно провести один раз.
+ent-STHereticRitualAmberFocus = Янтарный фокус
+    .desc = Лист стекла и пара глаз.
+ent-STHereticRitualCodex = Кодекс Цикатрикс
+    .desc = Книга, пишущий предмет и шкура или кожа.
+ent-STHereticRitualSacrifice = Сердцебиение Мансуса
+    .desc = Положите на руну цель в беспомощном состоянии.
+ent-STHereticRitualReroll = Неумолимое сердцебиение
+    .desc = Мак, книга и любая одежда. Даёт новые цели.

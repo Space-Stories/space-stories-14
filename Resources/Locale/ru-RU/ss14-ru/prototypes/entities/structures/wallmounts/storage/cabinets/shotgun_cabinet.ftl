@@ -1,5 +1,9 @@
+ent-ShotGunCabinetConstructed = shotgun cabinet
+    .desc = There is a small label that reads "For Emergency use only" along with details for safe use of the shotgun. As if.
+    .suffix = Free Access
 ent-ShotGunCabinet = шкаф для дробовика
     .desc = Имеется небольшая этикетка с надписью "Только для экстренных ситуаций" вместе с инструкцией по безопасному использованию дробовика. Если бы.
+    .suffix = Security
 ent-ShotGunCabinetOpen = { ent-ShotGunCabinet }
     .desc = { ent-ShotGunCabinet.desc }
     .suffix = Открытый

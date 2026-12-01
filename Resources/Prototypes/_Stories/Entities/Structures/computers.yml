@@ -6,15 +6,12 @@
   components:
     - type: Sprite
       sprite: _Stories/Structures/Machines/computers_sp.rsi
-      layers:
-        - map: ["computerLayerBody"]
-          state: computer_sp
-        - map: ["computerLayerKeyboard"]
-          state: generic_keyboard_sp
-        - map: ["computerLayerScreen"]
-          state: shuttle_sp
-        - map: ["computerLayerKeys"]
-          state: generic_keys_sp
+    - type: ComputerVisuals
+      stateFrame: computer_sp
+      stateKeyboard: generic_keyboard_sp
+      stateScreen: shuttle_sp
+      stateKeys: generic_keys_sp
+      statePanel: null
     - type: Computer
       board: STPRISONComputerShuttleCircuitboard
     - type: DroneConsole
@@ -29,15 +26,12 @@
   components:
   - type: Sprite
     sprite: _Stories/Structures/Machines/computers_sp.rsi
-    layers:
-        - map: ["computerLayerBody"]
-          state: computer_sp
-        - map: ["computerLayerKeyboard"]
-          state: generic_keyboard_sp
-        - map: ["computerLayerScreen"]
-          state: id_sp
-        - map: ["computerLayerKeys"]
-          state: generic_keys_sp
+  - type: ComputerVisuals
+    stateFrame: computer_sp
+    stateKeyboard: generic_keyboard_sp
+    stateScreen: id_sp
+    stateKeys: generic_keys_sp
+    statePanel: null
   - type: IdCardConsole
     accessLevels:
     - Command

@@ -50,3 +50,5 @@ ent-CrateFunDartsSet = набор для дартса
     .desc = Коробка со всем необходимым для увлекательной игры в дартс.
 ent-CrateFunScurret = здоровый слизенёк
     .desc = Погоди, что?
+ent-CrateVirtualSingerOutfits = virtual singer outfit crate
+    .desc = An assortment of various virtual singers’ outfits, perfect for a grand performance! The set also includes signature items.

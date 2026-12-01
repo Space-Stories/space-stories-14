@@ -5,8 +5,9 @@
   text: "/ServerInfo/_Stories/Guidebook/SpaceStation14.xml"
   children:
   - Jobs
-  - Survival
   - Antagonists
+  - SpaceLaw
+  - Survival
   - Glossary
 
 - type: guideEntry

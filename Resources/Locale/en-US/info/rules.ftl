@@ -1,4 +1,4 @@
-﻿# Rules
+# Rules
 
 ui-rules-header = Space Stories Official Server Rules
 ui-rules-header-rp = Space Stories Roleplay Official Server Rules

@@ -1,5 +1,5 @@
-ent-STPRISONShuttleWindow = { ent-Window }
-    .desc = { ent-Window.desc }
-ent-STPRISONShuttleWindowDiagonal = { ent-Window }
-    .desc = { ent-Window.desc }
-    .suffix = { ent-WallDiagonalBase.suffix }
+ent-STPRISONShuttleWindow = window
+    .desc = Try not to stain it.
+ent-STPRISONShuttleWindowDiagonal = window
+    .desc = Try not to stain it.
+    .suffix = diagonal

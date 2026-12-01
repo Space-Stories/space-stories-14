@@ -8,5 +8,5 @@ namespace Content.Shared._Stories.Empire.Components;
 public sealed partial class EmpireComponent : Component
 {
     [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public ProtoId<FactionIconPrototype> StatusIcon { get; set; } = "STEmpireFaction";
+    public ProtoId<StatusIconPrototype> StatusIcon { get; set; } = "STEmpireFaction";
 }

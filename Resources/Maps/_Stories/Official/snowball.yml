@@ -58035,7 +58035,6 @@ entities:
       pos: 79.5,38.5
     - type: FaxMachine
       name: Library
-      destinationAddress: Library
   - uid: 8850
     components:
     - type: Transform
@@ -58050,7 +58049,6 @@ entities:
       pos: 63.5,16.5
     - type: FaxMachine
       name: AI
-      destinationAddress: AI
   - uid: 8852
     components:
     - type: Transform

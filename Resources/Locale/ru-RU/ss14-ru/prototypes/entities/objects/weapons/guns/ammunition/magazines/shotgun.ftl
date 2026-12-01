@@ -11,3 +11,7 @@ ent-MagazineShotgunSlug = барабан (.50 пуля)
     .desc = Большой барабанный магазин, используемый в некоторых автоматических дробовиках военного назначения. Предназначен для дальнобойных цельных пуль.
 ent-MagazineShotgunIncendiary = барабан (.50 зажигательные)
     .desc = Большой барабанный магазин, используемый в некоторых автоматических дробовиках военного назначения. Предназначен для самовоспламеняющихся зажигательных боеприпасов.
+ent-MagazineShotgunUranium = ammo drum (.50 uranium)
+    .desc = A large drum magazine used by some military-grade automatic shotguns. Intended to hold pellet uranium ammunition.
+ent-MagazineShotgunTranquilizer = ammo drum (.50 tranquilizer)
+    .desc = A large drum magazine used by some military-grade automatic shotguns. Intended to hold strong sedative ammunition.

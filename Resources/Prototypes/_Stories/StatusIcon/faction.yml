@@ -1,4 +1,4 @@
-- type: factionIcon
+- type: statusIcon
   id: STShadowlingFaction
   priority: 11
   showTo:
@@ -10,7 +10,7 @@
     sprite: /Textures/_Stories/Interface/Misc/job_icons.rsi
     state: Shadowlings
 
-- type: factionIcon
+- type: statusIcon
   id: STShadowlingThrallFaction
   priority: 11
   showTo:
@@ -22,7 +22,7 @@
     sprite: /Textures/_Stories/Interface/Misc/job_icons.rsi
     state: ShadowlingsSlave
 
-- type: factionIcon
+- type: statusIcon
   id: STEmpireFaction
   priority: 12
   locationPreference: Right
@@ -35,7 +35,7 @@
     sprite: /Textures/_Stories/Interface/Misc/job_icons.rsi
     state: Empire
 
-- type: factionIcon
+- type: statusIcon
   id: STHypnotizedEmpireFaction
   priority: 12
   locationPreference: Right

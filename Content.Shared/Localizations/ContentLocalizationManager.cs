@@ -31,7 +31,7 @@ namespace Content.Shared.Localizations
 
             _loc.LoadCulture(culture);
             _loc.LoadCulture(fallbackCulture); // Stories-Localization
-            _loc.SetFallbackCluture(fallbackCulture); // Stories-Localization
+            _loc.SetFallbackCulture(fallbackCulture); // Stories-Localization
             void RegisterCommonFunctions(CultureInfo c)
             {
                 _loc.AddFunction(c, "PRESSURE", FormatPressure);

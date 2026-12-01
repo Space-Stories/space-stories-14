@@ -61848,7 +61848,6 @@ entities:
       pos: 55.5,19.5
     - type: FaxMachine
       name: Страж
-      destinationAddress: Страж Клинка
     - type: Label
       currentLabel: Страж Клинка
     - type: NameModifier

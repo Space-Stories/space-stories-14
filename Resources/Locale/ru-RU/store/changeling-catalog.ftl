@@ -22,14 +22,14 @@ changeling-catalog-cryogenic-sting-desc = Вызывает замедление 
 changeling-catalog-lethal-sting-name = Отравляющее жало
 changeling-catalog-lethal-sting-desc = Со временем наносит урон цели. Бесполезен в бою, но гарантирует, что им потребуется медицинская помощь. Может быть использовано на себе.
 
-changeling-catalog-hallucinogenic-sting-name = Галлюциногенное жало
-changeling-catalog-hallucinogenic-sting-desc = Вызывает у жертвы состояние эйфории и затруднения в речи. Вызывает растерянность среди экипажа. Может быть использовано на себе.
-
 changeling-catalog-mute-sting-name = Жало немоты
 changeling-catalog-mute-sting-desc = Лишает способности говорить. Эффект незаметен, пока цель не попытается заговорить. Можно использовать на себе.
 
-changeling-catalog-screech-name = Крик ужаса [ВРЕМЕННЫЙ]
-changeling-catalog-screech-desc = Мы издаем пронзительный крик, обезоруживающий тех, кто слышит его без надлежащей защиты слуха. ПОСЛЕ РЕАЛИЗАЦИИ ДАННОЕ ДЕЙСТВИЕ БУДЕТ ПЕРЕВЕДЕНО В ФОРМУ УЖАСА.
+changeling-catalog-armblade-sting-name = Armblade Sting
+changeling-catalog-armblade-sting-desc = Causes the target to spontaneously grow a dulled armblade after a lengthy delay. Instant with increased duration when used on corpses. Can be used on self.
+
+changeling-catalog-hemotoxin-sting-name = Hemotoxin Sting
+changeling-catalog-hemotoxin-sting-desc = Causes extreme damage to the blood cells of the target. Very noticeable but very deadly if left untreated. Can be used on self.
 
 changeling-catalog-last-resort-name = Последний шанс
 changeling-catalog-last-resort-desc = Уничтожьте свою текущую оболочку и сбегите в виде слабого мозгового червя. Если вы заразите труп гуманоида, вы сможете вернуться к полноценному телу генокрада. Становится доступно для приобретения после поглощения хотя бы одного тела.
@@ -41,3 +41,11 @@ changeling-catalog-voice-mindshield-desc = Модифицируйте собст
 
 changeling-catalog-night-vision-name = Ночное зрение
 changeling-catalog-night-vision-desc = Вы модифицируете свои фоторецепторы и обостряете свои чувства, чтобы обрести способность видеть в полной темноте.
+
+changeling-catalog-horror-form-name = Horror Form
+changeling-catalog-horror-form-desc = Turns you into a nigh-unstoppable juggernaut. Using this ability is exhausting, as it burns through DNA points. When running out of DNA, you will be forced out of this form and stunned. Needs 3 devours to be purchased.
+
+changeling-catalog-fleshtomb-name = Fleshtomb
+changeling-catalog-fleshtomb-desc = Preserve a corpse in a fleshy prison, slowly harvesting their DNA. It is very fragile and must be preserved in proper atmosphere to not fall apart.
+
+                                    Gives a small bonus if the corpse was never in a fleshtomb before.

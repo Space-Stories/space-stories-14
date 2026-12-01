@@ -1,5 +1,5 @@
-ent-ActionRetractableItemArmBlade = Рука-клинок
-    .desc = Сбросьте свою плоть и преобразуйте её в плотное лезвие.
+ent-ActionRetractableItemArmblade = Armblade
+    .desc = Shed your flesh and reform it into a fleshy blade. Can be toggled.
 ent-ActionChangelingBiodegrade = Биоразложение
     .desc = Извергайте кислоту на оковы, освобождаясь от них.
 
@@ -34,14 +34,18 @@ ent-ActionChangelingStingLead = Отравляющее жало
     .desc = Бесшумно ужалите жертву, впрыскивая смертельную дозу медленно действующего яда.
 
         Требуется 50 химикатов.
-ent-ActionChangelingStingHallucinogenic = Галлюциногенное жало
-    .desc = Бесшумно ужальте жертву, впрыскивая ей химические вещества, замедляющие работу высших отделов головного мозга.
-
-        Требуется 30 химикатов.
 ent-ActionChangelingStingMute = Жало немоты
     .desc = Бесшумно ужалите жертву, впрыскивая ей химические вещества, которые лишают способности говорить.
 
         Требуется 30 химикатов
+ent-ActionChangelingStingArmblade = Armblade Sting
+    .desc = Silently sting a target and cause them to grow a dull armblade after a lengthy delay. 
+
+        Requires 50 Chemicals.
+ent-ActionChangelingStingHemotoxin = Hemotoxin Sting
+    .desc = Sting a target and inject them with a dangerous dose of various toxins, causing extensive bleeding. 
+
+        Requires 30 Chemicals.
 ent-ActionChangelingLastResort = "[color=red]Последний шанс[/color]"
     .desc = В момент нужды мы жертвуем своим нынешним телом, яростно расширяясь, чтобы преодолеть препятствия, и преобразуясь в мозгового червя.
 ent-ActionChangelingTakeOverCorpse = Захватить тело
@@ -52,3 +56,13 @@ ent-ActionChangelingScreech = Крик ужаса
     .desc = Мы издаем оглушительный крик, который ослабляет окружающих.
 ent-ActionChangelingFakeMindshieldToggle = Переключить фальшивый щит разума
     .desc = Включите или выключите видимость нашего "щита разума".
+ent-ActionChangelingFleshtomb = Fleshtomb
+    .desc = Preserve a body in a fragile cocoon made of flesh, which slowly harvests their life for DNA. 
+
+        Requires 35 Chemicals.
+ent-ActionRetractableItemArmBlade = Рука-клинок
+    .desc = Сбросьте свою плоть и преобразуйте её в плотное лезвие.
+ent-ActionChangelingStingHallucinogenic = Галлюциногенное жало
+    .desc = Бесшумно ужальте жертву, впрыскивая ей химические вещества, замедляющие работу высших отделов головного мозга.
+
+        Требуется 30 химикатов.

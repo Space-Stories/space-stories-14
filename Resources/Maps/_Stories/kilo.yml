@@ -122085,7 +122085,6 @@ entities:
       pos: 33.5,30.5
     - type: FaxMachine
       name: Офис НРа
-      destinationAddress: Научный Руководитель
   - uid: 19039
     components:
     - type: Transform
@@ -122093,7 +122092,6 @@ entities:
       pos: -49.5,-25.5
     - type: FaxMachine
       name: Отдел безопасности
-      destinationAddress: Служба Безопасности
   - uid: 19040
     components:
     - type: Transform
@@ -122101,7 +122099,6 @@ entities:
       pos: 25.5,-21.5
     - type: FaxMachine
       name: Офис СИ
-      destinationAddress: Главный Инженер
   - uid: 19041
     components:
     - type: Transform
@@ -122109,7 +122106,6 @@ entities:
       pos: -17.5,-18.5
     - type: FaxMachine
       name: Кабинет детектива
-      destinationAddress: Детектив
   - uid: 19042
     components:
     - type: Transform
@@ -122117,7 +122113,6 @@ entities:
       pos: 34.5,11.5
     - type: FaxMachine
       name: Офис КМа
-      destinationAddress: Квартирмейстер
   - uid: 19043
     components:
     - type: Transform

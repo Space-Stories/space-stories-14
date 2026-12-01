@@ -1,6 +1,9 @@
 using Content.Server.Antag;
 using Content.Server.GameTicking.Rules;
+using Content.Shared.Antag;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.GameTicking.Rules;
+using Content.Shared.Station.Systems;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
 
@@ -9,6 +12,7 @@ namespace Content.Server._Stories.Demons;
 public sealed partial class ShadowDemonSpawnLocationSystem : GameRuleSystem<ShadowDemonSpawnLocationComponent>
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private StationSystem _station = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
@@ -26,7 +30,7 @@ public sealed partial class ShadowDemonSpawnLocationSystem : GameRuleSystem<Shad
 
         for (var i = 0; i < comp.Attempts; i++)
         {
-            if (!TryFindRandomTile(out _, out _, out _, out var coords))
+            if (!_station.TryFindRandomTile(out _, out _, out _, out var coords))
                 continue;
 
             lastAttempt = coords;

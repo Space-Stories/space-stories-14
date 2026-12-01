@@ -10,4 +10,4 @@
     layers:
       - state: shoreline_azure_water
   - type: IconSmooth
-    mode: NoSprite
+    states: []

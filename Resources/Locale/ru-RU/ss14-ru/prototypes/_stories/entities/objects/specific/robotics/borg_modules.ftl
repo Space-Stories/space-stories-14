@@ -18,6 +18,6 @@ ent-STWeaponLaserGunBorg = лазерный бластер киборга
 ent-STBorgModuleSecurityNonLethal = нелетальный модуль киборга СБ
     .desc = Модуль службы безопасности, содержащий станнер, дубинку-шокер, вспышку, стяжки и свисток СБ.
 ent-STBorgModuleSecurityServiceWeapon = табельный модуль киборга СБ
-    .desc = { ent-BaseBorgModule.desc }
+    .desc = { ent-STBaseBorgModuleSecurity.desc }
 ent-STBorgModuleSecurityLaser = модуль оверлоад-лазера киборга
     .desc = Легальный модуль улучшения СБ, предоставляющий летальное лазерное оружие.

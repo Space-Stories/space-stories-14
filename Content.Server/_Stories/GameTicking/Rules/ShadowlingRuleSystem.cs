@@ -10,7 +10,11 @@ using Content.Server.GameTicking.Rules;
 using Content.Server.RoundEnd;
 using Content.Server.Station.Systems;
 using Content.Shared._Stories.Shadowling;
+using Content.Shared.Antag;
+using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.GameTicking.Rules;
+using Content.Shared.Station.Systems;
 using Robust.Server.Audio;
 using Robust.Shared.Player;
 
@@ -35,7 +39,7 @@ public sealed partial class ShadowlingRuleSystem : GameRuleSystem<ShadowlingRule
     private void CheckWin()
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out var ruleUid, out _, out var comp, out _))
+        while (query.MoveNext(out var ruleUid, out var comp, out _, out _))
         {
             if (comp.WinType == ShadowlingWinType.Won)
                 continue;
@@ -50,7 +54,7 @@ public sealed partial class ShadowlingRuleSystem : GameRuleSystem<ShadowlingRule
     private void OnHalfway(ShadowlingHalfwayEvent args)
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out var ruleUid, out _, out var rule, out _))
+        while (query.MoveNext(out var ruleUid, out var rule, out _, out _))
         {
             if (rule.HalfwayWarningSent)
                 continue;
@@ -64,7 +68,7 @@ public sealed partial class ShadowlingRuleSystem : GameRuleSystem<ShadowlingRule
 
             foreach (var station in _station.GetStations())
             {
-                _alertLevel.SetLevel(station, "gamma", true, true, true);
+                _alertLevel.SetLevel(station.Owner, "gamma", true, true, true);
             }
         }
     }
@@ -72,7 +76,7 @@ public sealed partial class ShadowlingRuleSystem : GameRuleSystem<ShadowlingRule
     private void OnWorldAscendance(ShadowlingWorldAscendanceEvent args)
     {
         var query = QueryActiveRules();
-        if (query.MoveNext(out var uid, out _, out var component, out _))
+        if (query.MoveNext(out var uid, out var component, out _, out _))
         {
             component.WinType = ShadowlingWinType.Won;
             var announcementString = Loc.GetString(component.AscendanceAnnouncement);
@@ -82,19 +86,16 @@ public sealed partial class ShadowlingRuleSystem : GameRuleSystem<ShadowlingRule
         }
     }
 
-    protected override void AppendRoundEndText(EntityUid uid,
-        ShadowlingRuleComponent component,
-        GameRuleComponent gameRule,
-        ref RoundEndTextAppendEvent args)
+    protected override void AppendRoundEndText(Entity<ShadowlingRuleComponent> rule, ref RoundEndTextAppendEvent args)
     {
-        base.AppendRoundEndText(uid, component, gameRule, ref args);
+        base.AppendRoundEndText(rule, ref args);
 
         CheckWin();
 
-        var winText = Loc.GetString($"stories-shadowling-{component.WinType.ToString().ToLower()}");
+        var winText = Loc.GetString($"stories-shadowling-{rule.Comp.WinType.ToString().ToLower()}");
         args.AddLine(winText);
 
-        var sessionData = _antag.GetAntagIdentifiers(uid).ToList();
+        var sessionData = _antag.GetAntagIdentifiers(rule.Owner).ToList();
         args.AddLine(Loc.GetString("stories-shadowling-count", ("initialCount", sessionData.Count)));
 
         foreach (var (_, data, name) in sessionData)
