@@ -6,6 +6,7 @@ using Content.Shared.Popups;
 using Content.Shared._Stories.Heretic.Components;
 using Content.Shared.Administration;
 using Content.Shared.Antag;
+using Content.Shared.Shuttles.Systems;
 using Content.Shared.Database;
 using Content.Shared.Mind.Components;
 using Content.Shared.Roles;

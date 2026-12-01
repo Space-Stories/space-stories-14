@@ -17,6 +17,8 @@ using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Nuke;
 using Content.Shared.Popups;
 using Content.Shared.Radio;
+using Content.Shared.Shuttles.Components;
+using Content.Shared.Station.Systems;
 using Content.Shared.Teleportation.Components;
 using Content.Shared.Verbs;
 using Content.Shared.Wall;
@@ -433,7 +435,7 @@ public sealed partial class PocketDimensionSystem : EntitySystem
         coords = EntityCoordinates.Invalid;
         foreach (var station in _station.GetStations())
         {
-            if (_station.GetLargestGrid(station) is { } grid
+            if (_station.GetLargestGrid(station.Owner) is { } grid
                 && Transform(grid).MapUid is { } map
                 && _respawn.TryFindRandomTile(grid, map, 20, out coords))
                 return true;

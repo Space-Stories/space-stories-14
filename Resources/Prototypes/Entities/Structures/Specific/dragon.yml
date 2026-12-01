@@ -8,7 +8,7 @@
   - type: DragonRift
     # Stories-DragonRift Start
     spawnCooldown: 25
-    spawnTable: !type:GroupSelector
+    spawn: !type:GroupSelector
       children:
       - id: MobCarpDragon
         weight: 2
@@ -59,3 +59,24 @@
   - type: EmitSoundOnSpawn
     sound:
       path: /Audio/Weapons/Guns/Gunshots/rocket_launcher.ogg
+
+- type: entity
+  abstract: true
+  id: MobDragonBrood
+  components:
+  - type: GhostTakeoverAvailable
+  - type: HTN
+    rootTask:
+      task: DragonCarpCompound
+  - type: Flammable
+    damage:
+      types: { }
+  - type: Temperature
+  - type: TemperatureDamage
+    heatDamageThreshold: 1200
+  - type: GhostRole
+    allowMovement: true
+    allowSpeech: true
+    makeSentient: true
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonistFlock

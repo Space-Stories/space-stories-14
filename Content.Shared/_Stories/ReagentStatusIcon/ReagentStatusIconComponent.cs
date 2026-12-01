@@ -19,5 +19,5 @@ public sealed partial class ReagentStatusIconComponent : Component
     public string Solution = "chemicals";
 
     [DataField]
-    public ProtoId<ReagentIconPrototype> StatusIcon;
+    public ProtoId<StatusIconPrototype> StatusIcon;
 }

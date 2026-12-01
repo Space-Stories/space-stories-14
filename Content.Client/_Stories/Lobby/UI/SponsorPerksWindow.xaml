@@ -2,7 +2,6 @@
     xmlns="https://spacestation14.io"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    xmlns:s="clr-namespace:Content.Client.Stylesheets"
     x:Class="Content.Client._Stories.Lobby.UI.SponsorPerksWindow"
     SetSize="640 560"
     MinSize="640 560"
@@ -10,8 +9,8 @@
     Resizable="False"
 >
     <BoxContainer Orientation="Vertical" Margin="12" SeparationOverride="10" VerticalExpand="True">
-        <Label Text="{Loc 'stories-sponsor-perks-title'}" FontColorOverride="{x:Static s:StyleNano.NanoGold}" StyleClasses="LabelHeadingBigger" HorizontalAlignment="Center"/>
-        <controls:HLine Color="{x:Static s:StyleNano.NanoGold}" Thickness="2" />
+        <Label Text="{Loc 'stories-sponsor-perks-title'}" FontColorOverride="#A88B5E" StyleClasses="LabelHeadingBigger" HorizontalAlignment="Center"/>
+        <controls:Separator ColorOverride="#A88B5E" Thickness="2" />
 
         <TabContainer Name="MainTabContainer" VerticalExpand="True">
             <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="10" VerticalExpand="True">

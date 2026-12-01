@@ -32,7 +32,7 @@ internal sealed partial class SetMapCommand : IConsoleCommand
 
         var name = args[0];
 
-        var ticker = _entityManager.EntitySysManager.GetEntitySystem<GameTicker>();
+        var ticker = _entityManager.EntitySysManager.GetEntitySystem<ServerGameTicker>();
         if (ticker.CanUpdateMap())
         {
             _configurationManager.SetCVar(CCVars.GameMap, "");

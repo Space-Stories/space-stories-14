@@ -1,18 +1,18 @@
+using System.Numerics;
 using Content.Server.Chat.Systems;
 using Content.Server.NPC;
 using Content.Server.NPC.Systems;
-using Content.Server.Pinpointer;
+using Content.Shared.Damage.Components;
 using Content.Shared.Dragon;
 using Content.Shared.EntityTable;
 using Content.Shared.Examine;
+using Content.Shared.Pinpointer;
 using Content.Shared.Sprite;
+using Robust.Shared.Audio.Systems;
+using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Serialization.Manager;
-using System.Numerics;
-using Content.Shared.Damage.Components;
-using Robust.Shared.Audio.Systems;
-using Robust.Shared.GameStates;
 using Robust.Shared.Utility;
 
 namespace Content.Server.Dragon;
@@ -90,14 +90,13 @@ public sealed partial class DragonRiftSystem : EntitySystem
             if (comp.SpawnAccumulator > comp.SpawnCooldown)
             {
                 comp.SpawnAccumulator -= comp.SpawnCooldown;
-            // Stories-DragonRift Start
-                var spawns = _entityTable.GetSpawns(comp.SpawnTable);
-                foreach (var proto in spawns)
+
+                foreach (var spawn in _entityTable.GetSpawns(comp.Spawn))
                 {
-                    var ent = Spawn(proto, xform.Coordinates);
+                    var ent = Spawn(spawn, xform.Coordinates);
 
                     // Update their look to match the leader.
-                    if (TryComp<RandomSpriteComponent>(comp.Dragon, out var randomSprite) && HasComp<RandomSpriteComponent>(ent) == true)
+                    if (TryComp<RandomSpriteComponent>(comp.Dragon, out var randomSprite) && HasComp<RandomSpriteComponent>(ent)) // Stories-DragonRift
                     {
                         var spawnedSprite = EnsureComp<RandomSpriteComponent>(ent);
                         _serManager.CopyTo(randomSprite, ref spawnedSprite, notNullableOverride: true);
@@ -107,7 +106,6 @@ public sealed partial class DragonRiftSystem : EntitySystem
                     if (comp.Dragon != null)
                         _npc.SetBlackboard(ent, NPCBlackboard.FollowTarget, new EntityCoordinates(comp.Dragon.Value, Vector2.Zero));
                 }
-            // Stories-DragonRift End
             }
         }
     }
@@ -125,7 +123,7 @@ public sealed partial class DragonRiftSystem : EntitySystem
         }
     }
 
-    private void OnShutdown(EntityUid uid, DragonRiftComponent comp, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, DragonRiftComponent comp, ref ComponentShutdown args)
     {
         if (!TryComp<DragonComponent>(comp.Dragon, out var dragon) || dragon.Weakened)
             return;

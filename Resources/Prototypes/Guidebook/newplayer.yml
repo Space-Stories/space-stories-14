@@ -13,11 +13,17 @@
   text: "/ServerInfo/_Stories/Guidebook/NewPlayer/Controls/Controls.xml"
   children:
   - Radio
+  - Writing
 
 - type: guideEntry
   id: Radio
   name: guide-entry-radio
   text: "/ServerInfo/_Stories/Guidebook/NewPlayer/Controls/Radio.xml"
+
+- type: guideEntry
+  id: Writing
+  name: guide-entry-writing
+  text: "/ServerInfo/_Stories/Guidebook/Writing.xml" # Stories
 
 - type: guideEntry
   id: CharacterCreation

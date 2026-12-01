@@ -1,4 +1,4 @@
-using Content.Shared.Timing;
+using Content.Shared.Timing.Components;
 
 namespace Content.Shared._Stories.Holy;
 

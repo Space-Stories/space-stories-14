@@ -20,13 +20,14 @@ public sealed partial class ChatSystem
         bool playSound = true,
         SoundSpecifier? announcementSound = null,
         Color? colorOverride = null,
-        string? ttsVoice = null,
-        string? ttsMessage = null
+        string? signature = null,
+        string? ttsVoice = null, // Stories-TTS
+        string? ttsMessage = null // Stories-TTS
         )
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
-        var wrappedMessage = Loc.GetString("chat-manager-sender-announcement-wrap-message", ("sender", sender), ("message", FormattedMessage.EscapeText(message)));
+        var wrappedMessage = WrapAnnouncement(sender, message, signature);
         _chatManager.ChatMessageToAll(ChatChannel.Radio, message, wrappedMessage, default, false, true, colorOverride);
         if (playSound)
         {
@@ -50,12 +51,13 @@ public sealed partial class ChatSystem
         bool playSound = true,
         SoundSpecifier? announcementSound = null,
         Color? colorOverride = null,
-        string? ttsVoice = null,
-        string? ttsMessage = null)
+        string? signature = null,
+        string? ttsVoice = null, // Stories-TTS
+        string? ttsMessage = null) // Stories-TTS
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
-        var wrappedMessage = Loc.GetString("chat-manager-sender-announcement-wrap-message", ("sender", sender), ("message", FormattedMessage.EscapeText(message)));
+        var wrappedMessage = WrapAnnouncement(sender, message, signature);
         _chatManager.ChatMessageToManyFiltered(filter, ChatChannel.Radio, message, wrappedMessage, source ?? default, false, true, colorOverride);
         if (playSound)
         {
@@ -74,12 +76,13 @@ public sealed partial class ChatSystem
         bool playDefaultSound = true,
         SoundSpecifier? announcementSound = null,
         Color? colorOverride = null,
-        string? ttsVoice = null,
-        string? ttsMessage = null)
+        string? signature = null,
+        string? ttsVoice = null, // Stories-TTS
+        string? ttsMessage = null) // Stories-TTS
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
-        var wrappedMessage = Loc.GetString("chat-manager-sender-announcement-wrap-message", ("sender", sender), ("message", FormattedMessage.EscapeText(message)));
+        var wrappedMessage = WrapAnnouncement(sender, message, signature);
         var station = _stationSystem.GetOwningStation(source);
 
         if (station == null)
@@ -143,4 +146,12 @@ public sealed partial class ChatSystem
         return message.Trim();
     }
     // Stories-TTS-End
+
+    private string WrapAnnouncement(string sender, string message, string? signature)
+    {
+        var escapedMessage = FormattedMessage.EscapeText(message);
+        return string.IsNullOrWhiteSpace(signature)
+            ? Loc.GetString("chat-manager-sender-announcement-wrap-message", ("sender", sender), ("message", escapedMessage))
+            : Loc.GetString("chat-manager-sender-announcement-wrap-message-signed", ("sender", sender), ("message", escapedMessage), ("signature", FormattedMessage.EscapeText(signature)));
+    }
 }

@@ -15,7 +15,7 @@ public sealed partial class ConversionPrototype : IPrototype
     #region Other
 
     [DataField("statusIcon")]
-    public ProtoId<FactionIconPrototype>? StatusIcon;
+    public ProtoId<StatusIconPrototype>? StatusIcon;
 
     [DataField("channels")]
     public HashSet<string> Channels = new();

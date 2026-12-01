@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Server.GameTicking.Events;
+using Content.Shared.GameTicking.Events;
 using Content.Shared._Stories.Language;
 using Content.Shared._Stories.Language.Components;
 using Content.Shared._Stories.Language.Prototypes;

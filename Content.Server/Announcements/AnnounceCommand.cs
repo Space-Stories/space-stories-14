@@ -1,8 +1,10 @@
 using Content.Server.Administration;
+using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Shared.Administration;
 using Content.Shared._Stories.SCCVars;
 using Content.Shared._Stories.TTS;
+using Content.Shared.Database;
 using Robust.Shared.Audio;
 using Robust.Shared.Configuration;
 using Robust.Shared.Console;
@@ -20,6 +22,7 @@ public sealed partial class AnnounceCommand : LocalizedEntityCommands
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IResourceManager _res = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
 
     public override string Command => "announce";
     public override string Description => Loc.GetString("cmd-announce-desc");
@@ -66,7 +69,6 @@ public sealed partial class AnnounceCommand : LocalizedEntityCommands
             sound = new SoundPathSpecifier(args[3]);
 
         // Stories-TTS-Start
-        // Optional voice argument
         if (args.Length >= 5)
             voice = args[4];
 
@@ -74,6 +76,18 @@ public sealed partial class AnnounceCommand : LocalizedEntityCommands
 
         _chat.DispatchGlobalAnnouncement(message, sender, true, sound, color, ttsVoice: voice);
         // Stories-TTS-End
+
+        if (shell.Player is null)
+        {
+            _adminLogger.Add(LogType.Chat, LogImpact.Low,
+                $"LOCAL used 'announce' with displayed sender {sender}: {message}");
+        }
+        else
+        {
+            _adminLogger.Add(LogType.Chat, LogImpact.Low,
+                $"{shell.Player:Player} used 'announce' with displayed sender {sender}: {message}");
+        }
+
         shell.WriteLine(Loc.GetString("shell-command-success"));
     }
 

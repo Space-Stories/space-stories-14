@@ -2,6 +2,7 @@ using Content.Server._Stories.Economy.Components;
 using Content.Server.StationEvents.Events;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Mind;
+using Content.Shared.Station.Components;
 
 namespace Content.Server._Stories.Economy.Events;
 
@@ -35,7 +36,7 @@ public sealed partial class BankingErrorRule : StationEventSystem<BankingErrorRu
     {
         base.Started(uid, component, gameRule, args);
 
-        if (!TryGetRandomStation(out var station) || !TryComp<StationBankComponent>(station, out var bank))
+        if (!Station.TryGetRandomStation<StationEventEligibleComponent>(out var station) || !TryComp<StationBankComponent>(station, out var bank))
             return;
 
         foreach (var (accNum, account) in bank.Accounts)
@@ -77,7 +78,7 @@ public sealed class SalaryModifierRule : StationEventSystem<SalaryModifierRuleCo
     {
         base.Started(uid, component, gameRule, args);
 
-        if (!TryGetRandomStation(out var station) || !TryComp<StationBankComponent>(station, out var bank))
+        if (!Station.TryGetRandomStation<StationEventEligibleComponent>(out var station) || !TryComp<StationBankComponent>(station, out var bank))
             return;
 
         var mod = RobustRandom.NextFloat(component.ModifierMin, component.ModifierMax);
@@ -88,13 +89,10 @@ public sealed class SalaryModifierRule : StationEventSystem<SalaryModifierRuleCo
             bank.SalaryModifier = 0;
     }
 
-    protected override void Ended(EntityUid uid,
-        SalaryModifierRuleComponent component,
-        GameRuleComponent gameRule,
-        GameRuleEndedEvent args)
+    protected override void Ended(Entity<SalaryModifierRuleComponent> rule, ref GameRuleEndedEvent args)
     {
-        base.Ended(uid, component, gameRule, args);
-        if (!TryGetRandomStation(out var station) || !TryComp<StationBankComponent>(station, out var bank))
+        base.Ended(rule, ref args);
+        if (!Station.TryGetRandomStation<StationEventEligibleComponent>(out var station) || !TryComp<StationBankComponent>(station, out var bank))
             return;
 
         bank.SalaryModifier -= _appliedModifier;
@@ -112,7 +110,7 @@ public sealed class BankHackRule : StationEventSystem<BankHackRuleComponent>
     {
         base.Started(uid, component, gameRule, args);
 
-        if (!TryGetRandomStation(out var station) || !TryComp<StationBankComponent>(station, out var bank))
+        if (!Station.TryGetRandomStation<StationEventEligibleComponent>(out var station) || !TryComp<StationBankComponent>(station, out var bank))
             return;
 
         foreach (var account in bank.Accounts.Values)

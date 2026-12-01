@@ -25,6 +25,8 @@ device-frequency-prototype-name-surveillance-camera-service = Камеры (Се
 device-frequency-prototype-name-surveillance-camera-medical = Камеры (Медицинский)
 device-frequency-prototype-name-surveillance-camera-general = Камеры (Общие)
 device-frequency-prototype-name-surveillance-camera-entertainment = Камеры (Развлечения)
+device-frequency-prototype-name-surveillance-camera-prison = Камеры (Тюрьма) # Stories
+device-frequency-prototype-name-surveillance-camera-prisoners = Камеры (Ошейники заключённых) # Stories
 
 # prefixes for randomly generated device addresses
 device-address-prefix-vent = Вент-

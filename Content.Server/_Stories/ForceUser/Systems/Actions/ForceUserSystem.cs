@@ -12,6 +12,7 @@ using Content.Server.Store.Systems;
 using Content.Shared._Stories.Force;
 using Content.Shared._Stories.ForceUser;
 using Content.Shared._Stories.PullTo;
+using Content.Shared.Cloning.Events;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
@@ -78,6 +79,17 @@ public sealed partial class ForceUserSystem : SharedForceUserSystem
         InitializeLightsaber();
         InitializeLightning();
         InitializeSteal();
+        SubscribeLocalEvent<ForceUserComponent, CloningEvent>(OnCloning);
+    }
+
+    private void OnCloning(Entity<ForceUserComponent> ent, ref CloningEvent args)
+    {
+        if (args.Settings.ID != "ParadoxCloningSettings")
+            return;
+
+        AddComp<ForceComponent>(args.CloneUid);
+        AddComp<ForceUserComponent>(args.CloneUid);
+        SetPreset(args.CloneUid, ent.Comp.Preset);
     }
 
     public override void Update(float frameTime)

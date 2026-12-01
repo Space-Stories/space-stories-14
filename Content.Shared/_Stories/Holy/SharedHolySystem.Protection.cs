@@ -6,7 +6,7 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory;
 using Content.Shared.Item;
 using Content.Shared.Prying.Components;
-using Content.Shared.Timing;
+using Content.Shared.Timing.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Prototypes;
 

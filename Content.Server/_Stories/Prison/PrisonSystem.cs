@@ -16,6 +16,7 @@ using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Content.Shared.Station.Components;
+using Content.Shared.Station.Systems;
 using Content.Shared.StatusEffect;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
@@ -32,7 +33,7 @@ public sealed partial class PrisonSystem : EntitySystem
 
     [Dependency] private IBanManager _banManager = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
-    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private MindSystem _mind = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -60,7 +61,7 @@ public sealed partial class PrisonSystem : EntitySystem
             true);
     }
 
-    private void OnRoundEndText(RoundEndTextAppendEvent args)
+    private void OnRoundEndText(ref RoundEndTextAppendEvent args)
     {
         var query = EntityQueryEnumerator<PrisonComponent, StationDataComponent, StationJobsComponent>();
         while (query.MoveNext(out var stationUid, out var prisonComp, out _, out _))

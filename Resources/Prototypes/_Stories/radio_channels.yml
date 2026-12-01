@@ -18,7 +18,7 @@
 - type: radioChannel
   id: STShadowlingMind
   name: stories-chat-radio-shadowling
-  frequency: 98767
+  frequency: 58767
   keycode: "ш"
   color: "#8b0000"
   longRange: true
@@ -36,7 +36,7 @@
 - type: radioChannel
   id: STUnholy
   name: stories-chat-radio-unholy
-  frequency: 98783
+  frequency: 58783
   keycode: "я"
   color: "#7d52a8"
   longRange: true
@@ -46,14 +46,14 @@
   id: STJuridical
   name: stories-chat-radio-juridical
   keycode: "ю"
-  frequency: 98329
+  frequency: 58329
   color: "#008080"
   ttsCategory: stories-tts-category-radio-station
 
 - type: radioChannel
   id: STChitine
   name: stories-chat-radio-chitine
-  frequency: 98766
+  frequency: 58766
   keycode: "х"
   color: "#556b2f"
   longRange: true
@@ -62,7 +62,7 @@
 - type: radioChannel
   id: STDragonBrood
   name: stories-chat-radio-dragon-brood
-  frequency: 98768
+  frequency: 58768
   keycode: "ч"
   color: "#6557b3"
   longRange: true
@@ -71,7 +71,7 @@
 - type: radioChannel
   id: STHereticMansusLink
   name: stories-chat-radio-heretic-mansus-link
-  frequency: 98769
+  frequency: 58769
   keycode: "э"
   color: "#568b00"
   longRange: true

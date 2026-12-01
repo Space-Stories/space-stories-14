@@ -160,7 +160,7 @@ public sealed partial class ShadowlingComponent : Component
     };
 
     [DataField, AutoNetworkedField] 
-    public ProtoId<FactionIconPrototype> StatusIcon = "STShadowlingFaction";
+    public ProtoId<StatusIconPrototype> StatusIcon = "STShadowlingFaction";
 
     [DataField]
     public float VeilRange = 5f;

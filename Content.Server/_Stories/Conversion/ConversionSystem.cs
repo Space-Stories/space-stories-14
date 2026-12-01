@@ -1,6 +1,7 @@
 using Content.Server.Antag;
 using Content.Server.Roles;
 using Content.Shared._Stories.Conversion;
+using Content.Shared.Antag;
 using Content.Shared.Mind;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;

@@ -22,7 +22,7 @@
     id: STPrisonerCollar
     networkSet: true
     nameSet: true
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
   - type: Explosive
     explosionType: Default
     totalIntensity: 30

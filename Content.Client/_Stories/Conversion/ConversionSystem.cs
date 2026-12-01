@@ -38,7 +38,7 @@ public sealed partial class ConversionSystem : SharedConversionSystem
                     continue;
             }
 
-            var iconProto = _prototype.Index<FactionIconPrototype>(proto.StatusIcon);
+            var iconProto = _prototype.Index<StatusIconPrototype>(proto.StatusIcon);
             args.StatusIcons.Add(iconProto);
         }
     }

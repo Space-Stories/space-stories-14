@@ -189,8 +189,5 @@
   icon: _Stories/Interface/Emotes/shhh.png
   chatMessages: ["emote-hiss"]
   chatTriggers:
-  - hiss
-  - hissed
-  - hissing
   - шипение
   - шипит

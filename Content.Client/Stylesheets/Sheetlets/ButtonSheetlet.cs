@@ -46,8 +46,10 @@ public sealed class ButtonSheetlet<T> : Sheetlet<T> where T : PalettedStylesheet
                 .ParentOf(E<Label>())
                 .Font(sheet.BaseFont.GetFont(8)),
             CButton().Class(StyleClass.ButtonBig).ParentOf(E<Label>()).Font(sheet.BaseFont.GetFont(16)),
-            CButton().Class(StyleNano.StyleClassButtonBigOrange).ParentOf(E<Label>()).Font(sheet.BaseFont.GetFont(16)),
-            E<Button>().Class(StyleNano.StyleClassButtonBigOrange).ParentOf(E<Label>()).Font(sheet.BaseFont.GetFont(16)),
+            // Stories-Sponsors-Start
+            CButton().Class(StyleClass.ButtonBigOrange).ParentOf(E<Label>()).Font(sheet.BaseFont.GetFont(16)),
+            E<Button>().Class(StyleClass.ButtonBigOrange).ParentOf(E<Label>()).Font(sheet.BaseFont.GetFont(16)),
+            // Stories-Sponsors-End
 
             // Cross Button (Red)
             E<TextureButton>()
@@ -82,23 +84,30 @@ public sealed class ButtonSheetlet<T> : Sheetlet<T> where T : PalettedStylesheet
         MakeButtonRules(rules, buttonCfg.PositiveButtonPalette, StyleClass.Positive);
         MakeButtonRules(rules, buttonCfg.NegativeButtonPalette, StyleClass.Negative);
 
+        // Stories-Sponsors-Start
+        var buttonColorOrangeDefault = Color.FromHex("#e77719");
+        var buttonColorOrangeHovered = Color.FromHex("#eb8129");
+        var buttonColorOrangePressed = Color.FromHex("#ec8c3c");
+        var buttonColorOrangeDisabled = Color.FromHex("#c76512");
+
         var orangePalette = new ColorPalette(
-            Base: StyleNano.ButtonColorOrangeDefault,
+            Base: buttonColorOrangeDefault,
             LightnessShift: 0.06f,
             ChromaShift: 0.0f,
-            Element: StyleNano.ButtonColorOrangeDefault,
-            HoveredElement: StyleNano.ButtonColorOrangeHovered,
-            PressedElement: StyleNano.ButtonColorOrangePressed,
-            DisabledElement: StyleNano.ButtonColorOrangeDisabled,
-            Background: StyleNano.ButtonColorOrangeDefault,
-            BackgroundLight: StyleNano.ButtonColorOrangeHovered,
-            BackgroundDark: StyleNano.ButtonColorOrangeDisabled,
+            Element: buttonColorOrangeDefault,
+            HoveredElement: buttonColorOrangeHovered,
+            PressedElement: buttonColorOrangePressed,
+            DisabledElement: buttonColorOrangeDisabled,
+            Background: buttonColorOrangeDefault,
+            BackgroundLight: buttonColorOrangeHovered,
+            BackgroundDark: buttonColorOrangeDisabled,
             Text: Color.White,
             TextDark: Color.LightGray
         );
-        MakeButtonRules(rules, orangePalette, StyleNano.StyleClassButtonColorOrange);
-        MakeButtonRules(rules, orangePalette, StyleNano.StyleClassButtonBigOrange);
+        MakeButtonRules(rules, orangePalette, StyleClass.ButtonColorOrange);
+        MakeButtonRules(rules, orangePalette, StyleClass.ButtonBigOrange);
         MakeButtonRules(rules, orangePalette, "orange");
+        // Stories-Sponsors-End
 
         return rules.ToArray();
     }
