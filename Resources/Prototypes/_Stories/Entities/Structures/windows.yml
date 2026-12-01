@@ -40,9 +40,9 @@
     - type: IconSmooth
       key: windows-shuttle
       states:
-      - !type:CardinalCornerSpriteSmoothing
-        mask: [ windows-shuttle ]
-        altMask:
+      - !type:CornerSpriteSmoothing
+        mask:
+        - windows-shuttle
         - windows
         - windows-reinf
         - windows-tinted

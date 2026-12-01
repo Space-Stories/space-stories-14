@@ -76,6 +76,11 @@ public abstract partial class StationEventSystem<T> : GameRuleSystem<T> where T 
         if (!TryComp<StationEventComponent>(rule, out var stationEvent))
             return;
 
+        // Stories-Start
+        if (TerminatingOrDeleted(rule))
+            return;
+        // Stories-End
+
         AdminLogManager.Add(LogType.EventStopped, $"Event ended: {ToPrettyString(rule)}");
 
         // we don't want to send to players who aren't in game (i.e. in the lobby)

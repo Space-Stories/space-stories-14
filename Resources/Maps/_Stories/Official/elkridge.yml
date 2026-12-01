@@ -67107,7 +67107,6 @@ entities:
       pos: 28.5,2.5
     - type: FaxMachine
       name: Medical
-      destinationAddress: Medical
   - uid: 9123
     components:
     - type: Transform
@@ -67115,7 +67114,6 @@ entities:
       pos: 39.5,-16.5
     - type: FaxMachine
       name: CE's Office
-      destinationAddress: CE's Office
   - uid: 9124
     components:
     - type: Transform
@@ -67123,7 +67121,6 @@ entities:
       pos: 26.5,-15.5
     - type: FaxMachine
       name: Engineering
-      destinationAddress: Engineering
   - uid: 9125
     components:
     - type: Transform
@@ -67131,7 +67128,6 @@ entities:
       pos: -4.5,2.5
     - type: FaxMachine
       name: Service
-      destinationAddress: Service
   - uid: 9126
     components:
     - type: Transform
@@ -67146,7 +67142,6 @@ entities:
       pos: -14.5,20.5
     - type: FaxMachine
       name: Science
-      destinationAddress: Science
   - uid: 9128
     components:
     - type: Transform
@@ -67154,7 +67149,6 @@ entities:
       pos: 32.5,21.5
     - type: FaxMachine
       name: CMO's Office
-      destinationAddress: CMO's Office
   - uid: 9129
     components:
     - type: Transform
@@ -67162,7 +67156,6 @@ entities:
       pos: 1.5,40.5
     - type: FaxMachine
       name: QM's Office
-      destinationAddress: QM's Office
   - uid: 9130
     components:
     - type: Transform
@@ -67170,7 +67163,6 @@ entities:
       pos: 4.5,35.5
     - type: FaxMachine
       name: Cargo
-      destinationAddress: Cargo
   - uid: 9131
     components:
     - type: Transform
@@ -67178,7 +67170,6 @@ entities:
       pos: -31.5,-5.5
     - type: FaxMachine
       name: Bridge
-      destinationAddress: Bridge
   - uid: 9132
     components:
     - type: Transform
@@ -67193,7 +67184,6 @@ entities:
       pos: -3.5,-37.5
     - type: FaxMachine
       name: HoS's Office
-      destinationAddress: HoS's Office
   - uid: 9134
     components:
     - type: Transform
@@ -67206,7 +67196,6 @@ entities:
       pos: -24.5,-19.5
     - type: FaxMachine
       name: Library
-      destinationAddress: Library
 - proto: FaxMachineCaptain
   entities:
   - uid: 9136
@@ -67215,7 +67204,6 @@ entities:
       parent: 2
       pos: -26.5,-5.5
     - type: FaxMachine
-      destinationAddress: Captain's Office
 - proto: filingCabinetDrawerRandom
   entities:
   - uid: 9137

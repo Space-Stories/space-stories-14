@@ -13,9 +13,9 @@
     - type: IconSmooth
       key: walls-shuttle
       states:
-      - !type:CardinalCornerSpriteSmoothing
-        mask: [ walls-shuttle ]
-        altMask:
+      - !type:CornerSpriteSmoothing
+        mask:
+        - walls-shuttle
         - windows
         - windows-reinf
         - windows-tinted
@@ -77,9 +77,9 @@
     - type: IconSmooth
       key: walls-shuttle
       states:
-      - !type:CardinalCornerSpriteSmoothing
-        mask: [ walls-shuttle ]
-        altMask:
+      - !type:CornerSpriteSmoothing
+        mask:
+        - walls-shuttle
         - windows
         - windows-reinf
         - windows-tinted

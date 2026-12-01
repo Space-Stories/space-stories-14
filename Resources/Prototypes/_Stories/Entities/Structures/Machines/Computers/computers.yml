@@ -19,18 +19,9 @@
   name: security financial console
   description: Used by security to issue fines to specific personnel.
   components:
-  - type: Sprite
-    layers:
-    - map: ["computerLayerBody"]
-      state: computer
-    - map: ["computerLayerKeyboard"]
-      state: generic_keyboard
-    - map: ["computerLayerScreen"]
-      state: id
-    - map: ["computerLayerKeys"]
-      state: security_key
-    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-      state: generic_panel_open
+  - type: ComputerVisuals
+    stateScreen: id
+    stateKeys: security_key
   - type: AccessReader
     access: [["Security"]]
   - type: BankSecurityConsole
@@ -50,18 +41,8 @@
   name: central command economic console
   description: A highly advanced terminal used by Central Command to fully manage and manipulate station economies.
   components:
-  - type: Sprite
-    layers:
-    - map: ["computerLayerBody"]
-      state: computer
-    - map: ["computerLayerKeyboard"]
-      state: generic_keyboard
-    - map: ["computerLayerScreen"]
-      state: comm_logs
-    - map: ["computerLayerKeys"]
-      state: generic_keys
-    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-      state: generic_panel_open
+  - type: ComputerVisuals
+    stateScreen: comm_logs
   - type: AccessReader
     access: [["CentralCommand"]]
   - type: BankCentcomConsole

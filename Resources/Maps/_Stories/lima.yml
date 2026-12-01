@@ -137045,7 +137045,6 @@ entities:
     - type: MailingUnit
       tag: Kitchen
     - type: DeviceNetwork
-      address: Кухня
     - type: Configuration
       config:
         tag: Kitchen
@@ -137057,7 +137056,6 @@ entities:
     - type: MailingUnit
       tag: Medical
     - type: DeviceNetwork
-      address: Медецинский отдел
     - type: Configuration
       config:
         tag: Medical
@@ -137069,7 +137067,6 @@ entities:
     - type: MailingUnit
       tag: Security
     - type: DeviceNetwork
-      address: Служба Безопасности
     - type: Configuration
       config:
         tag: Security
@@ -137079,14 +137076,12 @@ entities:
       parent: 2
       pos: -43.5,-102.5
     - type: DeviceNetwork
-      address: Атмосферный отдел
   - uid: 20171
     components:
     - type: Transform
       parent: 2
       pos: 6.5,-77.5
     - type: DeviceNetwork
-      address: Гидропоника
   - uid: 20172
     components:
     - type: Transform
@@ -137095,7 +137090,6 @@ entities:
     - type: MailingUnit
       tag: Chemistry
     - type: DeviceNetwork
-      address: Химия
     - type: Configuration
       config:
         tag: Chemistry
@@ -137107,7 +137101,6 @@ entities:
     - type: MailingUnit
       tag: Engineering
     - type: DeviceNetwork
-      address: Инженернный отдел
     - type: Configuration
       config:
         tag: Engineering
@@ -137119,7 +137112,6 @@ entities:
     - type: MailingUnit
       tag: Cargo
     - type: DeviceNetwork
-      address: Отдел Снабжения
     - type: Configuration
       config:
         tag: Cargo
@@ -137131,7 +137123,6 @@ entities:
     - type: MailingUnit
       tag: Chaplain
     - type: DeviceNetwork
-      address: Священник
     - type: Configuration
       config:
         tag: Chaplain
@@ -137143,7 +137134,6 @@ entities:
     - type: MailingUnit
       tag: Library
     - type: DeviceNetwork
-      address: Библиотека
     - type: Configuration
       config:
         tag: Library
@@ -137155,7 +137145,6 @@ entities:
     - type: MailingUnit
       tag: Science
     - type: DeviceNetwork
-      address: Научно-Иследовательский отдел
     - type: Configuration
       config:
         tag: Science
@@ -137165,7 +137154,6 @@ entities:
       parent: 2
       pos: 35.5,-112.5
     - type: DeviceNetwork
-      address: Мостик
 - proto: MaintenanceFluffSpawner
   entities:
   - uid: 20179
@@ -156371,7 +156359,6 @@ entities:
       rot: 3.141592653589793 rad
       pos: 39.5,-107.5
     - type: DeviceNetwork
-      address: Приемная Стража Клинка
     - type: SurveillanceCamera
       nameSet: True
       id: Приемная Стража Клинка
@@ -156384,7 +156371,6 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 29.5,-117.5
     - type: DeviceNetwork
-      address: Мостик Восток
     - type: SurveillanceCamera
       nameSet: True
       id: Мостик Запад
@@ -156396,7 +156382,6 @@ entities:
       parent: 2
       pos: 39.5,-121.5
     - type: DeviceNetwork
-      address: Мостик Запад
     - type: SurveillanceCamera
       nameSet: True
       id: Мостик Восток
