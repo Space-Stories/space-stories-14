@@ -15,13 +15,40 @@
     ClothingOuterFlannelRed: 2
     ClothingOuterFlannelBlue: 2
     ClothingOuterFlannelGreen: 2
+    ### Stories Flannel Start
+    STClothingOuterFlannelGray: 2
+    STClothingOuterFlannelOrange: 2
+    STClothingOuterFlannelBlack: 2
+    STClothingOuterFlannelYellow: 2
+    STClothingOuterFlannelPeach: 2
+    STClothingOuterFlannelTeal: 2
+    STClothingOuterFlannelLightGreen: 2
+    STClothingOuterFlannelCyan: 2
+    STClothingOuterFlannelLightRed: 2
+    STClothingOuterFlannelPurple: 2
+    STClothingOuterFlannelPink: 2
+    STClothingOuterFlannelBrown: 2
+    STClothingOuterFlannelWhite: 2
+    ### Stories Flannel End
     ClothingOuterCoatBomber: 3
     ClothingHeadHatCanadaBeanie: 4
     ClothingHeadHatSantahat: 2
     ClothingHeadHatXmasCrown: 2
+  contrabandInventory:
+    ClothingOuterWinterColorBrown: 3
+    ClothingOuterWinterColorRed: 3
+    ClothingOuterWinterColorOrange: 3
+    ClothingOuterWinterColorLightBrown: 3
+    ClothingOuterWinterColorGray: 3
+    ClothingOuterWinterColorBlue: 3
+    ClothingOuterWinterColorPurple: 3
+    ClothingOuterWinterColorBlack: 3
   emaggedInventory:
     ClothingNeckScarfStripedSyndieGreen: 3
     ClothingNeckScarfStripedSyndieRed: 3
+    ClothingOuterWinterSyndie: 2
+    ClothingOuterWinterSyndieCap: 2
+    ClothingShoesBootsWinterSyndicate: 2
   prices: # Stories-Economy
     ClothingNeckScarfStripedRed: 20
     ClothingNeckScarfStripedGreen: 20
@@ -37,9 +64,35 @@
     ClothingOuterFlannelRed: 30
     ClothingOuterFlannelBlue: 30
     ClothingOuterFlannelGreen: 30
+    ### Stories Flannel Start
+    STClothingOuterFlannelGray: 30
+    STClothingOuterFlannelOrange: 30
+    STClothingOuterFlannelBlack: 30
+    STClothingOuterFlannelYellow: 30
+    STClothingOuterFlannelPeach: 30
+    STClothingOuterFlannelTeal: 30
+    STClothingOuterFlannelLightGreen: 30
+    STClothingOuterFlannelCyan: 30
+    STClothingOuterFlannelLightRed: 30
+    STClothingOuterFlannelPurple: 30
+    STClothingOuterFlannelPink: 30
+    STClothingOuterFlannelBrown: 30
+    STClothingOuterFlannelWhite: 30
+    ### Stories Flannel End
     ClothingOuterCoatBomber: 40
     ClothingHeadHatCanadaBeanie: 20
     ClothingHeadHatSantahat: 25
     ClothingHeadHatXmasCrown: 15
+    ClothingOuterWinterColorBrown: 20
+    ClothingOuterWinterColorRed: 20
+    ClothingOuterWinterColorOrange: 20
+    ClothingOuterWinterColorLightBrown: 20
+    ClothingOuterWinterColorGray: 20
+    ClothingOuterWinterColorBlue: 20
+    ClothingOuterWinterColorPurple: 20
+    ClothingOuterWinterColorBlack: 20
     ClothingNeckScarfStripedSyndieGreen: 30
     ClothingNeckScarfStripedSyndieRed: 30
+    ClothingOuterWinterSyndie: 30
+    ClothingOuterWinterSyndieCap: 30
+    ClothingShoesBootsWinterSyndicate: 30
